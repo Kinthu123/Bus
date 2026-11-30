@@ -9,13 +9,17 @@ import { Input, Select } from "@/components/ui/form";
 import { formatBaht } from "@/lib/format";
 
 interface BookingFormProps {
+  /** "customer" books online: no payment choice, ticket issued at once (spec 0005). */
+  mode: "seller" | "customer";
+  defaults?: { name?: string; phone?: string | null; email?: string };
   scheduleId: number;
   seatCount: number;
   taken: number[];
   fare: number;
 }
 
-export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormProps) {
+export function BookingForm({ mode, defaults, scheduleId, seatCount, taken, fare }: BookingFormProps) {
+  const online = mode === "customer";
   const router = useRouter();
   const [seat, setSeat] = useState<number | null>(null);
   const [takenSeats, setTakenSeats] = useState(taken);
@@ -42,7 +46,7 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
         customer_name: form.get("customer_name"),
         customer_phone: form.get("customer_phone"),
         customer_email: form.get("customer_email"),
-        payment_method: form.get("payment_method"),
+        payment_method: online ? undefined : form.get("payment_method"),
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -57,7 +61,7 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
       }
       return;
     }
-    router.push(`/seller/bookings/${data.id}?created=1`);
+    router.push(online ? `/customer/bookings/${data.id}?created=1` : `/seller/bookings/${data.id}?created=1`);
   }
 
   return (
@@ -67,14 +71,15 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
         {fields.seat_number && <p className="mt-2 text-sm text-red-700">{fields.seat_number}</p>}
       </Card>
 
-      <Card title="2. Customer details">
+      <Card title={online ? "2. Passenger details" : "2. Customer details"}>
         <div className="space-y-4">
           {error && <Alert tone="error">{error}</Alert>}
           <Input
-            label="Customer name"
+            label={online ? "Passenger name" : "Customer name"}
             name="customer_name"
             required
             autoComplete="off"
+            defaultValue={defaults?.name}
             error={fields.customer_name}
           />
           <Input
@@ -84,6 +89,7 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
             required
             placeholder="0812345678"
             autoComplete="off"
+            defaultValue={defaults?.phone ?? undefined}
             error={fields.customer_phone}
           />
           <Input
@@ -92,29 +98,36 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
             type="email"
             hint="Optional"
             autoComplete="off"
+            defaultValue={defaults?.email}
             error={fields.customer_email}
           />
-          <Select
-            label="Payment method"
-            name="payment_method"
-            defaultValue="cash"
-            required
-            error={fields.payment_method}
-          >
-            <option value="cash">Cash</option>
-            <option value="card">Card</option>
-            <option value="qr">QR transfer</option>
-          </Select>
+          {online ? (
+            <p className="border-brand-200 bg-brand-50 text-brand-800 rounded-[var(--radius-control)] border px-4 py-3 text-sm">
+              Paid online. Your ticket is issued as soon as you confirm.
+            </p>
+          ) : (
+            <Select
+              label="Payment method"
+              name="payment_method"
+              defaultValue="cash"
+              required
+              error={fields.payment_method}
+            >
+              <option value="cash">Cash</option>
+              <option value="card">Card</option>
+              <option value="qr">QR transfer</option>
+            </Select>
+          )}
 
           <div className="flex items-center justify-between rounded-[var(--radius-control)] bg-slate-50 px-4 py-3">
             <span className="text-sm text-slate-600">
-              {seat ? `Seat ${seat}` : "No seat selected"} · Total to collect
+              {seat ? `Seat ${seat}` : "No seat selected"} · {online ? "Total to pay" : "Total to collect"}
             </span>
             <span className="text-xl font-semibold text-slate-900">{formatBaht(fare)}</span>
           </div>
 
           <Button type="submit" loading={loading} className="w-full">
-            Confirm booking
+            {online ? "Confirm and get ticket" : "Confirm booking"}
           </Button>
         </div>
       </Card>

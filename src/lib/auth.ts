@@ -17,7 +17,7 @@ export const getCurrentUser = cache(async (): Promise<PublicUser | null> => {
   const claims = await verifySession(store.get(SESSION_COOKIE)?.value);
   if (!claims) return null;
   const rows = await query<PublicUser>(
-    "SELECT id, full_name, email, role, is_active, created_at, updated_at FROM users WHERE id = ? LIMIT 1",
+    "SELECT id, full_name, email, role, phone, is_active, created_at, updated_at FROM users WHERE id = ? LIMIT 1",
     [Number(claims.sub)],
   );
   const user = rows[0];

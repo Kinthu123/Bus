@@ -18,7 +18,8 @@ This puts the app on a public URL for the instructor. The code does not change: 
    - **Password** (click *Generate password* and copy it somewhere safe; it is shown once)
 3. Load the schema and seed data, using either option:
    - **SQL Editor (easiest):** open the cluster's **SQL Editor**, paste the whole contents of `database/bus_booking.sql`, and run all statements. It creates the `bus_booking` database.
-   - **Command line:** from the project folder run (macOS paths shown):
+   - **npm script (no MySQL client needed):** copy `.env.tidb.example` to `.env.tidb`, fill in the host, user, and password, then run `npm run db:import -- --env .env.tidb`.
+   - **MySQL command line:** from the project folder run (macOS paths shown):
      ```bash
      mysql --comments -h <HOST> -P 4000 -u '<USER>' -p --ssl-mode=VERIFY_IDENTITY --ssl-ca=/etc/ssl/cert.pem < database/bus_booking.sql
      ```

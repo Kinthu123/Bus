@@ -14,7 +14,7 @@ export default function Forbidden() {
         <p className="mt-2 text-sm text-slate-600">
           Your role does not have permission to open this page. If you think this is a mistake, ask an admin.
         </p>
-        <Link href="/seller" className={buttonClasses("primary", "md", "mt-6")}>
+        <Link href="/" className={buttonClasses("primary", "md", "mt-6")}>
           Back to my dashboard
         </Link>
       </div>

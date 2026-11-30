@@ -16,7 +16,11 @@ export function BookingDetail({ booking, actions }: { booking: BookingRow; actio
   return (
     <Card
       title={<span className="font-mono">{booking.booking_code}</span>}
-      description={`Booked ${formatDateTime(booking.created_at)} by ${booking.seller_name}`}
+      description={
+        booking.seller_id
+          ? `Booked ${formatDateTime(booking.created_at)} at the counter by ${booking.seller_name}`
+          : `Booked ${formatDateTime(booking.created_at)} online by ${booking.customer_account ?? "a customer"}`
+      }
       actions={
         <>
           {booking.ticket_id ? (

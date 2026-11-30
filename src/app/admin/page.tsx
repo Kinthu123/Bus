@@ -32,6 +32,12 @@ export default async function AdminDashboard() {
           icon={<CoinsIcon />}
         />
         <StatCard
+          label="Online bookings"
+          value={counts.online_bookings}
+          hint="Booked by customers"
+          icon={<TicketIcon />}
+        />
+        <StatCard
           label="Tickets waiting"
           value={counts.tickets_unissued}
           hint="Bookings without an issued ticket"
@@ -42,7 +48,7 @@ export default async function AdminDashboard() {
         <StatCard
           label="Users"
           value={counts.users}
-          hint={`${counts.sellers} active sellers`}
+          hint={`${counts.sellers} active sellers · ${counts.customers} customers`}
           icon={<UsersIcon />}
         />
       </div>

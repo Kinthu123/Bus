@@ -2,10 +2,11 @@
 
 ## 1. Project overview
 
-A web based Bus Ticket Booking System for managing buses, routes, schedules, customer bookings, and ticket sales. Two roles with different dashboards and permissions:
+A web based Bus Ticket Booking System for managing buses, routes, schedules, customer bookings, and ticket sales. Three roles with different dashboards and permissions:
 
 - **Admin**: manages user accounts and roles, buses, routes, and schedules; reads booking and sales reports.
-- **Ticket Seller**: searches schedules, books walk in customers onto a seat, issues tickets, and reads their own booking and sales records.
+- **Ticket Seller** (staff): searches schedules, books walk in customers onto a seat, issues tickets, and reads their own booking and sales records.
+- **Customer** (user): creates an account, searches trips, books a seat online and gets the ticket instantly, and sees all their trips.
 
 **Technologies:** Next.js 16 and React 19 (TypeScript), Tailwind CSS, MySQL (XAMPP MariaDB locally, TiDB Cloud in production), `mysql2` with parameterized SQL, JWT (`jose`) in an httpOnly cookie, bcrypt password hashing, Role Based Access Control, Vercel hosting, GitHub.
 
@@ -22,12 +23,13 @@ A web based Bus Ticket Booking System for managing buses, routes, schedules, cus
 | Admin | `admin@example.com` | `Admin@123` |
 | Ticket Seller | `seller@example.com` | `Seller@123` |
 | Ticket Seller (second account) | `seller2@example.com` | `Seller@123` |
+| Customer | `customer@example.com` | `Customer@123` |
 
-The Admin account has full management permissions. Ticket Seller accounts have restricted sales permissions.
+The Admin account has full management permissions. Ticket Seller accounts have restricted sales permissions. Customer accounts can only book for themselves and see their own trips (new customers can also sign up on the login page).
 
 ### Requirement 3: Demonstration video
 
-Follow the storyboard below (about 7 to 9 minutes).
+Follow the storyboard below (about 9 to 10 minutes).
 
 ## 3. Demonstration storyboard
 
@@ -37,7 +39,7 @@ Follow the storyboard below (about 7 to 9 minutes).
 
 Show the login page (brand panel) and say:
 
-> "This is my DIT205 Bus Ticket Booking System, called BusGo Ticketing. It is a web application developed with Next.js, React, and MySQL. It has two user roles, Admin and Ticket Seller, protected by JWT authentication and role based access control. The application is deployed on Vercel and the database is hosted on TiDB Cloud."
+> "This is my DIT205 Bus Ticket Booking System, called BusGo Ticketing. It is a web application developed with Next.js, React, and MySQL. It has three user roles, Admin, Ticket Seller, and Customer, protected by JWT authentication and role based access control. The application is deployed on Vercel and the database is hosted on TiDB Cloud."
 
 ### Scene 2: Admin workflow (2 to 3 min)
 
@@ -75,7 +77,20 @@ Say: *"The Admin can manage system information and user permissions."*
 
 Optional: open phpMyAdmin and show the new row in the `bookings` and `tickets` tables.
 
-### Scene 4: Connected workflow (1 min)
+### Scene 3b: Customer workflow (1 to 2 min)
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | On the login page click **Create an account**; sign up as "Mint Traveller", `mint@example.com`, a phone number, password `Mint@1234` | Account created, Customer dashboard opens |
+| 2 | **Search trips**: Bangkok → Pattaya | Matching trips with seats left |
+| 3 | **Select** a trip, pick a seat | Seat map; passenger name and phone already filled in from the account |
+| 4 | **Confirm and get ticket** | "You're booked!" with the boarding pass ticket straight away; **Print ticket** |
+| 5 | Sidebar → **My trips** | The new trip is listed; open it again to see the ticket |
+| 6 | **Log out** | Login page appears |
+
+(Or log in with the ready made account `customer@example.com` / `Customer@123`.)
+
+### Scene 4: Connected workflow (1 to 2 min)
 
 | Step | Role | Action |
 |---|---|---|
@@ -85,9 +100,11 @@ Optional: open phpMyAdmin and show the new row in the `bookings` and `tickets` t
 | 4 | Ticket Seller | Searches Bangkok → Ayutthaya: the new trip appears |
 | 5 | Ticket Seller | Books seat 1 for a customer |
 | 6 | Ticket Seller | Issues the ticket |
-| 7 | Admin | Refreshes **Reports** (or the dashboard): the new booking appears; open it to see the same ticket |
+| 7 | Customer | Logs in, searches Bangkok → Ayutthaya, books seat 2 online and gets the ticket |
+| 8 | Ticket Seller | Opens the same trip again: seats 1 and 2 are both shown as taken |
+| 9 | Admin | Refreshes **Reports** (or the dashboard): both bookings appear, the customer's one labelled **Online**; open them to see the tickets |
 
-Say: *"Information created by the Admin is immediately available to the Ticket Seller, and bookings made by the Seller are visible to the Admin, because both roles share the same database."*
+Say: *"Information created by the Admin is immediately available to the Ticket Seller and the Customer, and every booking, from the counter or online, is visible to the Admin, because all three roles share the same database."*
 
 ### Scene 5: Security and authorization (1 min)
 
@@ -99,30 +116,32 @@ Say: *"Information created by the Admin is immediately available to the Ticket S
 | Seller tries to delete a bus | As Seller, open the browser console and run `fetch('/api/buses/1',{method:'DELETE'}).then(r=>r.json()).then(console.log)` | `{ error: "Access denied" }` (403) |
 | Seller creates a booking | Scene 3 | Allowed |
 | Seller cannot see another seller's booking | As seller2, open `/seller/bookings/1` | Not found |
-| Logged out user opens a protected page | Log out, then type `/admin` or `/seller` | Redirected to the login page |
+| Customer opens an Admin or Seller page | As Customer, type `/admin/users` or `/seller` | **Access denied** page (403) |
+| Customer cannot see other people's bookings | As Customer, open `/customer/bookings/1` (a counter booking) | Not found |
+| Logged out user opens a protected page | Log out, then type `/admin`, `/seller`, or `/customer` | Redirected to the login page |
 | Disabled user is cut off | Admin disables a seller while that seller is logged in; the seller clicks any page | Sent back to login; logging in shows "Your account is disabled" |
 
 Mention: passwords are stored as bcrypt hashes (show the `password_hash` column in phpMyAdmin), the session is a signed JWT in an httpOnly cookie that expires after 8 hours, and every API route checks the role on the server.
 
 ### Scene 6: Conclusion (30 s)
 
-> "In conclusion, my Bus Ticket Booking System provides bus management, route and schedule management, customer booking with seat selection, and ticket issuing. It implements JWT authentication and role based access control to separate Admin and Ticket Seller permissions. The application is deployed online on Vercel and its database is hosted on TiDB Cloud. Thank you."
+> "In conclusion, my Bus Ticket Booking System provides bus management, route and schedule management, customer booking with seat selection, ticket issuing at the counter, and online booking for customers with instant tickets. It implements JWT authentication and role based access control to separate Admin, Ticket Seller, and Customer permissions. The application is deployed online on Vercel and its database is hosted on TiDB Cloud. Thank you."
 
 ## 4. Connected workflow diagram
 
 ```
- Admin                                   Shared MySQL database                    Ticket Seller
- ─────                                   ─────────────────────                    ─────────────
- Users  ───────────────────────────────▶ users
- Buses  ───────────────────────────────▶ buses ──┐
- Routes ───────────────────────────────▶ routes ─┼─▶ schedules ◀──────────────── Search trips
- Schedules ────────────────────────────▶         ┘       │
-                                                         ▼
-                                                     bookings ◀───────────────── Book seat
-                                                         │
-                                                         ▼
-                                                     tickets  ◀───────────────── Issue ticket
- Reports / dashboard ◀──────────────────── bookings + tickets ──────────────────▶ My bookings / My sales
+ Admin                          Shared MySQL database          Ticket Seller             Customer
+ ─────                          ─────────────────────          ─────────────             ────────
+ Users  ──────────────────────▶ users ◀──────────────────────────────────────────────── Register
+ Buses  ──────────────────────▶ buses ──┐
+ Routes ──────────────────────▶ routes ─┼─▶ schedules ◀───────── Search trips           Search trips
+ Schedules ───────────────────▶         ┘       │
+                                                ▼
+                                            bookings ◀────────── Book seat (counter)    Book seat (online)
+                                                │
+                                                ▼
+                                            tickets  ◀────────── Issue ticket           ticket issued instantly
+ Reports / dashboard ◀──────── bookings + tickets (counter + Online) ─▶ My bookings / sales   My trips
 ```
 
 ## 5. Final submission checklist
@@ -144,6 +163,14 @@ Mention: passwords are stored as bcrypt hashes (show the `password_hash` column 
 - [x] Schedule management works (create, edit, cancel)
 - [x] Reports work (filters by date and seller)
 - [x] Admin logout works
+
+### Customer testing
+- [x] Customer sign up works
+- [x] Customer login works (lands on own dashboard)
+- [x] Trip search works
+- [x] Online booking with seat map works, ticket issued instantly
+- [x] My trips shows only own bookings
+- [x] Customer is denied Admin and Seller pages and APIs
 
 ### Ticket Seller testing
 - [x] Seller login works

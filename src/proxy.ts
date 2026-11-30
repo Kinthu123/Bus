@@ -7,8 +7,8 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const claims = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
 
-  // "/" and "/login": send logged in users to their dashboard, logged out "/" to login.
-  if (pathname === "/" || pathname === "/login") {
+  // "/", "/login", "/register": send logged in users to their dashboard, logged out "/" to login.
+  if (pathname === "/" || pathname === "/login" || pathname === "/register") {
     if (claims) return NextResponse.redirect(new URL(dashboardFor(claims.role), request.url));
     if (pathname === "/") return NextResponse.redirect(new URL("/login", request.url));
     return NextResponse.next();
@@ -25,14 +25,19 @@ export async function proxy(request: NextRequest) {
   }
 
   // Admins do not sell: send them back to their own dashboard.
-  // A Seller opening /admin/* is let through so the admin layout renders the 403 "Access denied" page.
+  // A Seller or Customer opening /admin/* (or a Customer opening /seller/*) is let through,
+  // so that area's layout renders the 403 "Access denied" page (specs 0004 and 0005).
   if (pathname.startsWith("/seller") && claims.role === "admin") {
     return NextResponse.redirect(new URL("/admin", request.url));
+  }
+  // Staff never use the customer area: send them to their own dashboard (spec 0005, AC-3).
+  if (pathname.startsWith("/customer") && claims.role !== "customer") {
+    return NextResponse.redirect(new URL(dashboardFor(claims.role), request.url));
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/", "/login", "/admin/:path*", "/seller/:path*"],
+  matcher: ["/", "/login", "/register", "/admin/:path*", "/seller/:path*", "/customer/:path*"],
 };

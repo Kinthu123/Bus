@@ -42,14 +42,20 @@ const MENUS: Record<Role, NavItem[]> = {
     { href: "/seller/sales", label: "Sales", icon: CoinsIcon },
     { href: "/seller/buses", label: "Buses", icon: BusIcon },
   ],
+  customer: [
+    { href: "/customer", label: "Dashboard", icon: DashboardIcon },
+    { href: "/customer/search", label: "Search trips", icon: SearchIcon },
+    { href: "/customer/bookings", label: "My trips", icon: TicketIcon },
+  ],
 };
 
-const ROLE_LABEL: Record<Role, string> = { admin: "Admin", seller: "Ticket Seller" };
+const ROLE_LABEL: Record<Role, string> = { admin: "Admin", seller: "Ticket Seller", customer: "Customer" };
 
 // Pages that are not menu items but belong to one (so the sidebar still shows where you are).
 const SECTION_ALIASES: Record<string, string> = {
   "/seller/book": "/seller/search", // picking a seat is part of searching trips
   "/admin/bookings": "/admin/reports", // booking details are opened from reports
+  "/customer/book": "/customer/search", // customers pick a seat from search too
 };
 
 function isActive(pathname: string, href: string) {
@@ -58,7 +64,7 @@ function isActive(pathname: string, href: string) {
   );
   const path = alias ? alias[1] : pathname;
   // Dashboards match exactly; other items also match their sub pages.
-  return href === "/admin" || href === "/seller"
+  return href === "/admin" || href === "/seller" || href === "/customer"
     ? path === href
     : path === href || path.startsWith(`${href}/`);
 }

@@ -35,7 +35,8 @@ export const BookingSchema = z.object({
   customer_email: z
     .union([z.literal(""), z.string().trim().email("Enter a valid email or leave it empty.").max(150)])
     .optional(),
-  payment_method: z.enum(["cash", "card", "qr"], { error: "Pick a payment method." }),
+  // Sellers pick how the customer paid; online bookings are always "online" (set by the server, spec 0005).
+  payment_method: z.enum(["cash", "card", "qr"], { error: "Pick a payment method." }).optional(),
 });
 
 export const BusSchema = z.object({
@@ -85,7 +86,17 @@ const password = z
 export const UserCreateSchema = z.object({
   full_name: trimmed("Full name", 100),
   email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(150),
-  role: z.enum(["admin", "seller"], { error: "Pick a role." }),
+  role: z.enum(["admin", "seller", "customer"], { error: "Pick a role." }),
+  phone: z
+    .union([
+      z.literal(""),
+      z.null(),
+      z
+        .string()
+        .trim()
+        .regex(/^[0-9+\-\s]{6,20}$/, "Enter a valid phone number."),
+    ])
+    .optional(),
   is_active: z.coerce.boolean().default(true),
   password,
 });
@@ -93,3 +104,20 @@ export const UserCreateSchema = z.object({
 export const UserUpdateSchema = UserCreateSchema.extend({
   password: z.union([z.literal(""), password]).optional(),
 });
+
+/** Public customer sign up (spec 0005, AC-1). The role is never taken from input. */
+export const RegisterSchema = z
+  .object({
+    full_name: trimmed("Full name", 100),
+    email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(150),
+    phone: z
+      .string()
+      .trim()
+      .regex(/^[0-9+\-\s]{6,20}$/, "Enter a valid phone number (digits, 6 to 20)."),
+    password,
+    confirm_password: z.string(),
+  })
+  .refine((v) => v.password === v.confirm_password, {
+    path: ["confirm_password"],
+    message: "Passwords do not match.",
+  });

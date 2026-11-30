@@ -4,7 +4,7 @@ import { searchSchedules } from "@/lib/schedules";
 
 // GET /api/schedules/search?origin=&destination=&date=YYYY-MM-DD (scope 6). Admin and Seller.
 export const GET = withErrors(async (request: Request) => {
-  await requireApiUser(["admin", "seller"]);
+  await requireApiUser(["admin", "seller", "customer"]);
   const params = new URL(request.url).searchParams;
   const date = params.get("date") ?? "";
   const schedules = await searchSchedules({

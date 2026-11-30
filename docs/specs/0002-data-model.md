@@ -3,6 +3,8 @@
 **Date**: 2026-11-30
 **Status**: In Progress
 
+> Extended by [spec 0005](0005-customer-role-online-booking.md): `users.role` adds `customer` and `users.phone`; `bookings.seller_id` is nullable, `bookings.customer_id` is added, and `payment_method` adds `online`.
+
 ## Summary
 
 The whole system stores its data in six MySQL tables: users, buses, routes, schedules, bookings, and tickets. Customers are not a table of their own; their name and phone are saved on each booking because they are walk ins. One SQL file creates the tables and fills them with a test Admin, a test Seller, and sample Thai routes, so any machine with XAMPP (or TiDB Cloud) gets a working database in one import. The database itself blocks the two mistakes that matter most: selling the same seat twice, and deleting a bus or route that still has trips.

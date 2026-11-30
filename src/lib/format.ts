@@ -35,4 +35,4 @@ export function formatBaht(amount: number): string {
   return `฿${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export const PAYMENT_LABEL = { cash: "Cash", card: "Card", qr: "QR transfer" } as const;
+export const PAYMENT_LABEL = { cash: "Cash", card: "Card", qr: "QR transfer", online: "Online" } as const;

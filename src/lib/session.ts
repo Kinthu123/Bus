@@ -36,7 +36,7 @@ export async function verifySession(token: string | undefined): Promise<SessionC
   try {
     const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });
     if (typeof payload.sub !== "string") return null;
-    if (payload.role !== "admin" && payload.role !== "seller") return null;
+    if (payload.role !== "admin" && payload.role !== "seller" && payload.role !== "customer") return null;
     return { sub: payload.sub, role: payload.role, name: String(payload.name ?? "") };
   } catch {
     return null;
@@ -55,5 +55,5 @@ export function sessionCookieOptions() {
 
 /** Where each role lands after login. */
 export function dashboardFor(role: Role): string {
-  return role === "admin" ? "/admin" : "/seller";
+  return role === "admin" ? "/admin" : role === "seller" ? "/seller" : "/customer";
 }

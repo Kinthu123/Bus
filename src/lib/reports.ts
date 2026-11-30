@@ -98,7 +98,7 @@ export async function salesByPayment(sellerId?: number, from?: string, to?: stri
 }
 
 export interface SellerSales {
-  seller_id: number;
+  seller_id: number; // 0 = online sales (spec 0005)
   seller_name: string;
   bookings: number;
   total: number;
@@ -117,10 +117,11 @@ export async function salesBySeller(from?: string, to?: string): Promise<SellerS
     params.push(`${to} 23:59:59`);
   }
   const rows = await query<SellerSales>(
-    `SELECT u.id AS seller_id, u.full_name AS seller_name, COUNT(bk.id) AS bookings, COALESCE(SUM(bk.fare_paid), 0) AS total
-       FROM bookings bk JOIN users u ON u.id = bk.seller_id
+    `SELECT COALESCE(u.id, 0) AS seller_id, COALESCE(u.full_name, 'Online') AS seller_name, COUNT(bk.id) AS bookings,
+            COALESCE(SUM(bk.fare_paid), 0) AS total
+       FROM bookings bk LEFT JOIN users u ON u.id = bk.seller_id
        ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
-      GROUP BY u.id, u.full_name ORDER BY total DESC`,
+      GROUP BY COALESCE(u.id, 0), COALESCE(u.full_name, 'Online') ORDER BY total DESC`,
     params,
   );
   return rows.map((r) => ({ ...r, bookings: Number(r.bookings), total: Number(r.total) }));
@@ -132,6 +133,8 @@ export interface SystemCounts {
   upcoming_schedules: number;
   users: number;
   sellers: number;
+  customers: number;
+  online_bookings: number;
   tickets_unissued: number;
 }
 
@@ -143,6 +146,8 @@ export async function systemCounts(): Promise<SystemCounts> {
        (SELECT COUNT(*) FROM schedules WHERE status = 'scheduled' AND departure_at > NOW()) AS upcoming_schedules,
        (SELECT COUNT(*) FROM users) AS users,
        (SELECT COUNT(*) FROM users WHERE role = 'seller' AND is_active = 1) AS sellers,
+       (SELECT COUNT(*) FROM users WHERE role = 'customer') AS customers,
+       (SELECT COUNT(*) FROM bookings WHERE seller_id IS NULL) AS online_bookings,
        (SELECT COUNT(*) FROM bookings bk LEFT JOIN tickets t ON t.booking_id = bk.id WHERE t.id IS NULL) AS tickets_unissued`,
   );
   const r = rows[0];
@@ -152,6 +157,8 @@ export async function systemCounts(): Promise<SystemCounts> {
     upcoming_schedules: Number(r.upcoming_schedules),
     users: Number(r.users),
     sellers: Number(r.sellers),
+    customers: Number(r.customers),
+    online_bookings: Number(r.online_bookings),
     tickets_unissued: Number(r.tickets_unissued),
   };
 }

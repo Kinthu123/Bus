@@ -38,9 +38,9 @@ export interface UserWithUsage extends PublicUser {
 
 export async function listUsers(): Promise<UserWithUsage[]> {
   const rows = await query<UserWithUsage>(
-    `SELECT u.id, u.full_name, u.email, u.role, u.is_active, u.created_at, u.updated_at, COUNT(bk.id) AS booking_count
-       FROM users u LEFT JOIN bookings bk ON bk.seller_id = u.id
-      GROUP BY u.id, u.full_name, u.email, u.role, u.is_active, u.created_at, u.updated_at
+    `SELECT u.id, u.full_name, u.email, u.role, u.phone, u.is_active, u.created_at, u.updated_at, COUNT(bk.id) AS booking_count
+       FROM users u LEFT JOIN bookings bk ON bk.seller_id = u.id OR bk.customer_id = u.id
+      GROUP BY u.id, u.full_name, u.email, u.role, u.phone, u.is_active, u.created_at, u.updated_at
       ORDER BY u.role, u.full_name`,
   );
   return rows.map((r) => ({ ...r, booking_count: Number(r.booking_count) }));

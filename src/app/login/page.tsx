@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BusIcon, BusIllustration } from "@/components/icons";
 import { LoginForm } from "./login-form";
 
@@ -41,10 +42,16 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             <span className="text-lg font-semibold tracking-tight">BusGo Ticketing</span>
           </div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Welcome back</h1>
-          <p className="mt-1 text-sm text-slate-600">Log in with your staff account.</p>
+          <p className="mt-1 text-sm text-slate-600">Log in as staff or as a customer.</p>
           <div className="mt-8">
             <LoginForm next={typeof next === "string" ? next : undefined} />
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600">
+            New customer?{" "}
+            <Link href="/register" className="text-brand-700 font-medium hover:underline">
+              Create an account
+            </Link>
+          </p>
         </div>
       </section>
     </main>

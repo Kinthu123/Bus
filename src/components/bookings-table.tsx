@@ -10,7 +10,7 @@ export function BookingsTable({
   showSeller = false,
 }: {
   rows: BookingRow[];
-  basePath: "/seller/bookings" | "/admin/bookings";
+  basePath: "/seller/bookings" | "/admin/bookings" | "/customer/bookings";
   showSeller?: boolean;
 }) {
   const columns: Column<BookingRow>[] = [

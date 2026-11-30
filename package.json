@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:import": "node scripts/db.mjs import",
+    "db:check": "node scripts/db.mjs check"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

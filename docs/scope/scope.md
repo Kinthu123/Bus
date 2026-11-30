@@ -1,6 +1,6 @@
 # Scope: Bus Ticket Booking System
 
-A web app for a bus company counter (DIT205 final project). Admins manage users, buses, routes, and schedules and read booking and sales reports. Ticket Sellers search schedules, book walk in customers onto a seat, issue tickets, and see their own sales. Deployed to the cloud with a public URL so the instructor can test both roles.
+A web app for a bus company (DIT205 final project) with three roles. Admins manage users, buses, routes, and schedules and read booking and sales reports. Ticket Sellers search schedules, book walk in customers onto a seat, issue tickets, and see their own sales. Customers register, book a seat online, and get their ticket instantly. Deployed to the cloud with a public URL so the instructor can test both roles.
 
 **Build approach:** Tracer Bullet (get one real thread working end to end first: login, schedule, booking, ticket; then thicken each part).
 **Workflow:** Alpha (after `/develop`, run `/check verify` on the real app). The project default level of rigor. `/architect` is the recommended first stop for a feature with a real decision, but skippable when you already know the build. Any feature can carry its own tag (e.g. `· Beta`) to do more or less.
@@ -27,6 +27,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 14 | Seller booking & sales records | Slice 3 | done |
 | 15 | Admin booking & sales reports | Slice 3 | done |
 | 16 | Cloud deployment & submission | Slice 4 | in-progress |
+| 17 | Customer role & online booking | Slice 5 | done |
 
 ## Foundations
 
@@ -167,9 +168,22 @@ Deploy the app and the database to the hosts chosen in the stack spec, with secr
 - [ ] Push to GitHub and deploy on Vercel with the production env vars (you: needs your account)
 - [ ] Verify the public URL: `/check verify cloud deployment & submission`
 
+## Slice 5: Customer role (from the three role requirement)
+
+### 17. Customer role & online booking · done
+A third role, Customer: self registration, trip search, seat pick, and an instant ticket, with online sales flowing into seller seat maps and Admin reports.
+**Done when:** a customer can register, book a seat, and open their ticket; customers are denied Admin and Seller areas; online bookings appear in Admin reports as "Online".
+- [x] Design it (spec): `/architect customer role & online booking`
+- [x] Build it: `/develop customer role & online booking`
+   - [x] Schema + seed: customer role, phone, customer_id, online payment (AC-11)
+   - [x] Register API and page, customer area and role rules (AC-1, AC-2, AC-3)
+   - [x] Customer search, booking with instant ticket, my trips (AC-4 to AC-8)
+   - [x] Online sales in reports, dashboards, seat maps; Customer in User Management (AC-9, AC-10)
+- [x] Verify it: `/check verify customer role & online booking`
+Spec [0005](../specs/0005-customer-role-online-booking.md) · code in `src/app/customer/`, `src/app/register/`, `src/app/api/auth/register/`, `src/components/trip-search.tsx`, `src/components/book-trip.tsx`, `src/components/booking-form.tsx`
+
 ## Deferred
 Out of scope for the current build pass, kept so the plan stays honest.
-- **Customer self service booking**: customers book online themselves · needs a decision
 - **Online payment**: card or QR payment at booking · needs a decision · GA
 - **Booking cancellation and refunds**: Seller cancels a booking and frees the seat
 - **Email or SMS ticket delivery**: send the ticket to the customer · needs a decision

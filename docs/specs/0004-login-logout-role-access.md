@@ -3,6 +3,8 @@
 **Date**: 2026-11-30
 **Status**: Accepted
 
+> Extended by [spec 0005](0005-customer-role-online-booking.md): a third role, Customer, with its own `/customer` area and a Customer column in the role rules table.
+
 ## Summary
 
 Staff log in with email and password. The server checks the bcrypt hash, then gives the browser a signed token (a JWT) in a cookie the page's JavaScript cannot read, valid for one 8 hour shift. A guard in front of the pages sends logged out visitors to the login page, and every page and API call also rechecks the user in the database, so disabling a user or changing their role takes effect immediately. A Seller who tries an Admin page or API gets "Access denied".

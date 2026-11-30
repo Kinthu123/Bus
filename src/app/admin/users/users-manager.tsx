@@ -8,6 +8,7 @@ import type { UserWithUsage } from "@/lib/catalog";
 const base: FieldDef[] = [
   { name: "full_name", label: "Full name", required: true },
   { name: "email", label: "Email", type: "email", required: true },
+  { name: "phone", label: "Phone", type: "text", hint: "Optional (customers use it to prefill bookings)" },
   {
     name: "role",
     label: "Role",
@@ -15,6 +16,7 @@ const base: FieldDef[] = [
     required: true,
     options: [
       { value: "seller", label: "Ticket Seller" },
+      { value: "customer", label: "Customer" },
       { value: "admin", label: "Admin" },
     ],
   },
@@ -25,7 +27,7 @@ export function UsersManager({ rows, currentUserId }: { rows: UserWithUsage[]; c
   return (
     <CrudManager<UserWithUsage>
       title="Users"
-      description="Staff accounts. Assign roles and disable accounts that should no longer log in."
+      description="Staff and customer accounts. Assign roles and disable accounts that should no longer log in."
       entity="user"
       endpoint="/api/users"
       rows={rows}
@@ -40,10 +42,17 @@ export function UsersManager({ rows, currentUserId }: { rows: UserWithUsage[]; c
           ),
         },
         { header: "Email", cell: (u) => u.email },
+        { header: "Phone", cell: (u) => u.phone ?? "-" },
         {
           header: "Role",
           cell: (u) =>
-            u.role === "admin" ? <Badge tone="brand">Admin</Badge> : <Badge>Ticket Seller</Badge>,
+            u.role === "admin" ? (
+              <Badge tone="brand">Admin</Badge>
+            ) : u.role === "seller" ? (
+              <Badge>Ticket Seller</Badge>
+            ) : (
+              <Badge tone="success">Customer</Badge>
+            ),
         },
         {
           header: "Status",
@@ -72,10 +81,11 @@ export function UsersManager({ rows, currentUserId }: { rows: UserWithUsage[]; c
           hint: "Leave empty to keep the current password",
         },
       ]}
-      emptyValues={{ full_name: "", email: "", role: "seller", is_active: "true", password: "" }}
+      emptyValues={{ full_name: "", email: "", phone: "", role: "seller", is_active: "true", password: "" }}
       toValues={(u) => ({
         full_name: u.full_name,
         email: u.email,
+        phone: u.phone ?? "",
         role: u.role,
         is_active: u.is_active ? "true" : "false",
         password: "",
@@ -94,7 +104,14 @@ export function UsersManager({ rows, currentUserId }: { rows: UserWithUsage[]; c
           request: (u) => ({
             url: `/api/users/${u.id}`,
             method: "PUT",
-            body: { full_name: u.full_name, email: u.email, role: u.role, is_active: false, password: "" },
+            body: {
+              full_name: u.full_name,
+              email: u.email,
+              phone: u.phone ?? "",
+              role: u.role,
+              is_active: false,
+              password: "",
+            },
           }),
         },
       ]}

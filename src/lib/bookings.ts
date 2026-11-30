@@ -15,8 +15,10 @@ export interface BookingRow {
   customer_email: string | null;
   fare_paid: number;
   payment_method: PaymentMethod;
-  seller_id: number;
-  seller_name: string;
+  seller_id: number | null; // null = online booking (spec 0005)
+  seller_name: string; // "Online" for online bookings
+  customer_id: number | null;
+  customer_account: string | null; // the Customer account that booked online
   created_at: string;
   departure_at: string;
   origin: string;
@@ -30,11 +32,13 @@ export interface BookingRow {
 
 const BOOKING_SELECT = `
   SELECT bk.id, bk.booking_code, bk.schedule_id, bk.seat_number, bk.customer_name, bk.customer_phone,
-         bk.customer_email, bk.fare_paid, bk.payment_method, bk.seller_id, u.full_name AS seller_name,
+         bk.customer_email, bk.fare_paid, bk.payment_method, bk.seller_id, COALESCE(u.full_name, 'Online') AS seller_name,
+         bk.customer_id, cu.full_name AS customer_account,
          bk.created_at, s.departure_at, r.origin, r.destination, b.bus_name, b.plate_number,
          t.id AS ticket_id, t.ticket_number, t.issued_at
     FROM bookings bk
-    JOIN users u ON u.id = bk.seller_id
+    LEFT JOIN users u ON u.id = bk.seller_id
+    LEFT JOIN users cu ON cu.id = bk.customer_id
     JOIN schedules s ON s.id = bk.schedule_id
     JOIN routes r ON r.id = s.route_id
     JOIN buses b ON b.id = s.bus_id
@@ -42,14 +46,21 @@ const BOOKING_SELECT = `
 
 export interface BookingFilters {
   sellerId?: number;
+  customerId?: number; // a customer's own online bookings (spec 0005)
   from?: string; // YYYY-MM-DD, by booking date
   to?: string;
 }
 
 /** Bookings, newest first. Sellers pass their own id so they never see other sellers' bookings (scope 14). */
-export async function listBookings({ sellerId, from, to }: BookingFilters = {}): Promise<BookingRow[]> {
+export async function listBookings({ sellerId, customerId, from, to }: BookingFilters = {}): Promise<
+  BookingRow[]
+> {
   const where: string[] = [];
   const params: unknown[] = [];
+  if (customerId) {
+    where.push("bk.customer_id = ?");
+    params.push(customerId);
+  }
   if (sellerId) {
     where.push("bk.seller_id = ?");
     params.push(sellerId);
@@ -71,11 +82,17 @@ export async function getBooking(id: number): Promise<BookingRow | null> {
   return rows[0] ?? null;
 }
 
-/** Sellers may only open their own bookings; admins may open any. 404 hides other sellers' bookings. */
+/** True when this user may open this booking: admins any, sellers their counter sales, customers their online bookings. */
+export function canOpenBooking(user: Pick<PublicUser, "id" | "role">, booking: BookingRow): boolean {
+  if (user.role === "admin") return true;
+  if (user.role === "seller") return booking.seller_id === user.id;
+  return booking.customer_id === user.id;
+}
+
+/** Load a booking the user may open; anything else looks like 404 so other people's bookings stay hidden. */
 export async function getBookingFor(user: PublicUser, id: number): Promise<BookingRow> {
   const booking = await getBooking(id);
-  if (!booking || (user.role === "seller" && booking.seller_id !== user.id))
-    apiError(404, "Booking not found.");
+  if (!booking || !canOpenBooking(user, booking)) apiError(404, "Booking not found.");
   return booking;
 }
 
@@ -85,7 +102,13 @@ export interface NewBooking {
   customer_name: string;
   customer_phone: string;
   customer_email?: string | null;
-  payment_method: PaymentMethod;
+  payment_method?: PaymentMethod;
+}
+
+/** Who is booking: a Ticket Seller at the counter, or a Customer online (spec 0005). */
+export interface Booker {
+  id: number;
+  role: "seller" | "customer";
 }
 
 async function withTransaction<T>(fn: (conn: PoolConnection) => Promise<T>): Promise<T> {
@@ -107,8 +130,13 @@ async function withTransaction<T>(fn: (conn: PoolConnection) => Promise<T>): Pro
  * Create a booking inside one transaction (scope 7, spec 0002 invariants):
  * schedule must exist, be scheduled and in the future; seat must be within the bus seat count;
  * fare_paid is copied from the schedule; the unique key stops a double booking (409).
+ * Online (customer) bookings also issue their ticket in the same transaction (spec 0005, AC-5).
  */
-export async function createBooking(input: NewBooking, sellerId: number): Promise<number> {
+export async function createBooking(
+  input: NewBooking,
+  booker: Booker,
+): Promise<{ id: number; ticketId: number | null }> {
+  const online = booker.role === "customer";
   try {
     return await withTransaction(async (conn) => {
       const [rows] = await conn.query<RowDataPacket[]>(
@@ -130,8 +158,8 @@ export async function createBooking(input: NewBooking, sellerId: number): Promis
       }
 
       const [result] = await conn.execute<ResultSetHeader>(
-        `INSERT INTO bookings (schedule_id, seat_number, customer_name, customer_phone, customer_email, fare_paid, payment_method, seller_id)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO bookings (schedule_id, seat_number, customer_name, customer_phone, customer_email, fare_paid, payment_method, seller_id, customer_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           input.schedule_id,
           input.seat_number,
@@ -139,8 +167,9 @@ export async function createBooking(input: NewBooking, sellerId: number): Promis
           input.customer_phone,
           input.customer_email || null,
           schedule.fare,
-          input.payment_method,
-          sellerId,
+          online ? "online" : (input.payment_method ?? "cash"),
+          online ? null : booker.id,
+          online ? booker.id : null,
         ],
       );
       const id = result.insertId;
@@ -151,7 +180,16 @@ export async function createBooking(input: NewBooking, sellerId: number): Promis
           WHERE bk.id = ?`,
         [id],
       );
-      return id;
+      let ticketId: number | null = null;
+      if (online) {
+        const [ticket] = await conn.execute<ResultSetHeader>(
+          `INSERT INTO tickets (booking_id, ticket_number, issued_by)
+           VALUES (?, CONCAT('TKT-', DATE_FORMAT(CURDATE(), '%Y%m%d'), '-', LPAD(?, 5, '0')), ?)`,
+          [id, id, booker.id],
+        );
+        ticketId = ticket.insertId;
+      }
+      return { id, ticketId };
     });
   } catch (error) {
     if (mysqlErrorCode(error) === "ER_DUP_ENTRY") {

@@ -1,6 +1,6 @@
 # Bus Ticket Booking System (DIT205)
 
-Staff web app for a bus company counter. Two roles: Admin (users, buses, routes, schedules, reports) and Ticket Seller (search schedules, book seats, issue tickets, own sales). Scope: `docs/scope/scope.md`.
+Web app for a bus company. Three roles: Admin (users, buses, routes, schedules, reports), Ticket Seller (counter bookings, issue tickets, own sales), and Customer (self registers, books online, instant ticket; spec 0005). Online bookings have `seller_id` NULL and `customer_id` set. Scope: `docs/scope/scope.md`.
 
 ## Stack
 

@@ -1,10 +1,10 @@
 // Row shapes for the six tables in database/bus_booking.sql (spec 0002).
 // DATETIME columns arrive as "YYYY-MM-DD HH:MM:SS" strings in Bangkok time (dateStrings: true).
 
-export type Role = "admin" | "seller";
+export type Role = "admin" | "seller" | "customer";
 export type BusType = "Standard" | "VIP" | "Sleeper";
 export type ScheduleStatus = "scheduled" | "cancelled";
-export type PaymentMethod = "cash" | "card" | "qr";
+export type PaymentMethod = "cash" | "card" | "qr" | "online";
 
 export interface User {
   id: number;
@@ -12,6 +12,7 @@ export interface User {
   email: string;
   password_hash: string;
   role: Role;
+  phone: string | null;
   is_active: 0 | 1;
   created_at: string;
   updated_at: string;
@@ -63,7 +64,8 @@ export interface Booking {
   customer_email: string | null;
   fare_paid: number;
   payment_method: PaymentMethod;
-  seller_id: number;
+  seller_id: number | null; // null = online booking
+  customer_id: number | null; // set for online bookings (spec 0005)
   created_at: string;
 }
 

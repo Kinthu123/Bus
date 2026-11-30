@@ -17,8 +17,8 @@ export const PUT = withErrors(async (request: Request, ctx: Ctx) => {
     apiError(409, "You cannot remove your own admin role or disable your own account.");
   }
 
-  const sets = ["full_name = ?", "email = ?", "role = ?", "is_active = ?"];
-  const params: unknown[] = [u.full_name, u.email, u.role, u.is_active ? 1 : 0];
+  const sets = ["full_name = ?", "email = ?", "role = ?", "phone = ?", "is_active = ?"];
+  const params: unknown[] = [u.full_name, u.email, u.role, u.phone || null, u.is_active ? 1 : 0];
   if (u.password) {
     sets.push("password_hash = ?");
     params.push(await bcrypt.hash(u.password, 10));
