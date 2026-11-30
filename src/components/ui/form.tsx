@@ -1,6 +1,12 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import {
+  useId,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react";
 
 const control =
   "block w-full rounded-[var(--radius-control)] border bg-white px-3 text-base text-slate-900 placeholder:text-slate-400 disabled:bg-slate-100 sm:text-sm";
@@ -47,7 +53,15 @@ interface FieldProps {
   error?: string;
 }
 
-export function Input({ label, hint, error, id, className = "", required, ...props }: FieldProps & InputHTMLAttributes<HTMLInputElement>) {
+export function Input({
+  label,
+  hint,
+  error,
+  id,
+  className = "",
+  required,
+  ...props
+}: FieldProps & InputHTMLAttributes<HTMLInputElement>) {
   const autoId = useId();
   const fieldId = id ?? autoId;
   return (

@@ -20,7 +20,10 @@ export default async function SellerTicketPage({ params }: PageProps<"/seller/bo
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href={`/seller/bookings/${booking.id}`} className="text-sm font-medium text-brand-700 hover:underline">
+        <Link
+          href={`/seller/bookings/${booking.id}`}
+          className="text-brand-700 text-sm font-medium hover:underline"
+        >
           ← Back to booking
         </Link>
         <div className="flex gap-2">

@@ -14,7 +14,9 @@ export interface SalesSummary {
 }
 
 function sellerClause(sellerId?: number) {
-  return sellerId ? { where: "WHERE seller_id = ?", params: [sellerId] } : { where: "", params: [] as unknown[] };
+  return sellerId
+    ? { where: "WHERE seller_id = ?", params: [sellerId] }
+    : { where: "", params: [] as unknown[] };
 }
 
 export async function salesSummary(sellerId?: number): Promise<SalesSummary> {

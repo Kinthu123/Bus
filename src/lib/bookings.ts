@@ -74,7 +74,8 @@ export async function getBooking(id: number): Promise<BookingRow | null> {
 /** Sellers may only open their own bookings; admins may open any. 404 hides other sellers' bookings. */
 export async function getBookingFor(user: PublicUser, id: number): Promise<BookingRow> {
   const booking = await getBooking(id);
-  if (!booking || (user.role === "seller" && booking.seller_id !== user.id)) apiError(404, "Booking not found.");
+  if (!booking || (user.role === "seller" && booking.seller_id !== user.id))
+    apiError(404, "Booking not found.");
   return booking;
 }
 
@@ -116,12 +117,16 @@ export async function createBooking(input: NewBooking, sellerId: number): Promis
           WHERE s.id = ? FOR UPDATE`,
         [input.schedule_id],
       );
-      const schedule = rows[0] as { fare: number; status: string; upcoming: number; seat_count: number } | undefined;
+      const schedule = rows[0] as
+        { fare: number; status: string; upcoming: number; seat_count: number } | undefined;
       if (!schedule) apiError(404, "Schedule not found.");
-      if (schedule.status !== "scheduled") apiError(409, "This trip was cancelled and can no longer be booked.");
+      if (schedule.status !== "scheduled")
+        apiError(409, "This trip was cancelled and can no longer be booked.");
       if (!Number(schedule.upcoming)) apiError(409, "This trip has already departed.");
       if (input.seat_number < 1 || input.seat_number > schedule.seat_count) {
-        apiError(400, `Seat must be between 1 and ${schedule.seat_count}.`, { seat_number: "Pick a seat on this bus." });
+        apiError(400, `Seat must be between 1 and ${schedule.seat_count}.`, {
+          seat_number: "Pick a seat on this bus.",
+        });
       }
 
       const [result] = await conn.execute<ResultSetHeader>(
@@ -150,14 +155,19 @@ export async function createBooking(input: NewBooking, sellerId: number): Promis
     });
   } catch (error) {
     if (mysqlErrorCode(error) === "ER_DUP_ENTRY") {
-      apiError(409, "That seat was just taken. Please pick another seat.", { seat_number: "Seat already taken." });
+      apiError(409, "That seat was just taken. Please pick another seat.", {
+        seat_number: "Seat already taken.",
+      });
     }
     throw error;
   }
 }
 
 /** Issue the ticket for a booking once (scope 8). Returns the existing ticket id if already issued. */
-export async function issueTicket(bookingId: number, issuedBy: number): Promise<{ id: number; created: boolean }> {
+export async function issueTicket(
+  bookingId: number,
+  issuedBy: number,
+): Promise<{ id: number; created: boolean }> {
   const existing = await query<{ id: number }>("SELECT id FROM tickets WHERE booking_id = ?", [bookingId]);
   if (existing[0]) return { id: existing[0].id, created: false };
   try {

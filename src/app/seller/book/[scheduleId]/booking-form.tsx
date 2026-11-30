@@ -70,7 +70,13 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
       <Card title="2. Customer details">
         <div className="space-y-4">
           {error && <Alert tone="error">{error}</Alert>}
-          <Input label="Customer name" name="customer_name" required autoComplete="off" error={fields.customer_name} />
+          <Input
+            label="Customer name"
+            name="customer_name"
+            required
+            autoComplete="off"
+            error={fields.customer_name}
+          />
           <Input
             label="Phone"
             name="customer_phone"
@@ -88,7 +94,13 @@ export function BookingForm({ scheduleId, seatCount, taken, fare }: BookingFormP
             autoComplete="off"
             error={fields.customer_email}
           />
-          <Select label="Payment method" name="payment_method" defaultValue="cash" required error={fields.payment_method}>
+          <Select
+            label="Payment method"
+            name="payment_method"
+            defaultValue="cash"
+            required
+            error={fields.payment_method}
+          >
             <option value="cash">Cash</option>
             <option value="card">Card</option>
             <option value="qr">QR transfer</option>

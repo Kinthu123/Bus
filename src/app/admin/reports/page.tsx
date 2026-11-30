@@ -54,7 +54,12 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
             <label htmlFor="seller" className="block text-sm font-medium text-slate-800">
               Seller
             </label>
-            <select id="seller" name="seller" defaultValue={sellerId ? String(sellerId) : ""} className={inputClass}>
+            <select
+              id="seller"
+              name="seller"
+              defaultValue={sellerId ? String(sellerId) : ""}
+              className={inputClass}
+            >
               <option value="">All sellers</option>
               {sellers.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -77,7 +82,12 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
       </Card>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Revenue" value={formatBaht(total)} hint={filtered ? "For the filters above" : "All time"} icon={<CoinsIcon />} />
+        <StatCard
+          label="Revenue"
+          value={formatBaht(total)}
+          hint={filtered ? "For the filters above" : "All time"}
+          icon={<CoinsIcon />}
+        />
         <StatCard label="Bookings" value={bookings.length} icon={<TicketIcon />} />
         <StatCard label="Tickets issued" value={`${issued} / ${bookings.length}`} icon={<TicketIcon />} />
       </div>
@@ -111,7 +121,11 @@ export default async function ReportsPage({ searchParams }: PageProps<"/admin/re
         </Card>
       </div>
 
-      <Card title="All bookings" description="Newest first. Open a booking to see its ticket." bodyClassName="p-0">
+      <Card
+        title="All bookings"
+        description="Newest first. Open a booking to see its ticket."
+        bodyClassName="p-0"
+      >
         <BookingsTable rows={bookings} basePath="/admin/bookings" showSeller />
       </Card>
     </>

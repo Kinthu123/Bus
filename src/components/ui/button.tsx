@@ -66,7 +66,13 @@ interface LinkButtonProps {
   children: ReactNode;
 }
 
-export function LinkButton({ href, variant = "primary", size = "md", className = "", children }: LinkButtonProps) {
+export function LinkButton({
+  href,
+  variant = "primary",
+  size = "md",
+  className = "",
+  children,
+}: LinkButtonProps) {
   return (
     <Link href={href} className={buttonClasses(variant, size, className)}>
       {children}

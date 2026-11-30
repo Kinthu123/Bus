@@ -6,18 +6,18 @@ Built with Next.js 16 (React, TypeScript), Tailwind CSS, MySQL (`mysql2`, plain 
 
 ## Test accounts
 
-| Role | Email | Password |
-|---|---|---|
-| Admin | `admin@example.com` | `Admin@123` |
-| Ticket Seller | `seller@example.com` | `Seller@123` |
+| Role                                               | Email                 | Password     |
+| -------------------------------------------------- | --------------------- | ------------ |
+| Admin                                              | `admin@example.com`   | `Admin@123`  |
+| Ticket Seller                                      | `seller@example.com`  | `Seller@123` |
 | Ticket Seller (second, to show "own records only") | `seller2@example.com` | `Seller@123` |
 
 ## Run it locally with XAMPP
 
 You need **XAMPP** (MySQL + Apache) and **Node.js 20 or newer**.
 
-1. **Start the database.** Open the XAMPP manager → *Manage Servers* → start **MySQL Database** and **Apache Web Server** (both turn green).
-2. **Create the database.** Open http://localhost/phpmyadmin → *Import* → choose `database/bus_booking.sql` → *Go*.
+1. **Start the database.** Open the XAMPP manager → _Manage Servers_ → start **MySQL Database** and **Apache Web Server** (both turn green).
+2. **Create the database.** Open http://localhost/phpmyadmin → _Import_ → choose `database/bus_booking.sql` → _Go_.
    This creates the `bus_booking` database with all tables and sample data. Importing again resets everything.
 3. **Configure the app.** Copy `.env.example` to `.env.local`. The XAMPP defaults already match (`root`, no password, port 3306). Put a long random value in `JWT_SECRET`:
    ```bash
@@ -34,13 +34,13 @@ Check the database connection any time at http://localhost:3000/api/health.
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Development server on port 3000 |
-| `npm run build` / `npm start` | Production build / run it |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript check |
-| `npm run format` | Prettier |
+| Command                       | What it does                    |
+| ----------------------------- | ------------------------------- |
+| `npm run dev`                 | Development server on port 3000 |
+| `npm run build` / `npm start` | Production build / run it       |
+| `npm run lint`                | ESLint                          |
+| `npm run typecheck`           | TypeScript check                |
+| `npm run format`              | Prettier                        |
 
 ## Project layout
 

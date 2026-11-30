@@ -40,15 +40,46 @@ export function UsersManager({ rows, currentUserId }: { rows: UserWithUsage[]; c
           ),
         },
         { header: "Email", cell: (u) => u.email },
-        { header: "Role", cell: (u) => (u.role === "admin" ? <Badge tone="brand">Admin</Badge> : <Badge>Ticket Seller</Badge>) },
-        { header: "Status", cell: (u) => (u.is_active ? <Badge tone="success">Active</Badge> : <Badge tone="danger">Disabled</Badge>) },
+        {
+          header: "Role",
+          cell: (u) =>
+            u.role === "admin" ? <Badge tone="brand">Admin</Badge> : <Badge>Ticket Seller</Badge>,
+        },
+        {
+          header: "Status",
+          cell: (u) =>
+            u.is_active ? <Badge tone="success">Active</Badge> : <Badge tone="danger">Disabled</Badge>,
+        },
         { header: "Bookings", cell: (u) => u.booking_count, align: "right" },
         { header: "Created", cell: (u) => formatDateTime(u.created_at) },
       ]}
-      fields={[...base, { name: "password", label: "Password", type: "password", required: true, hint: "At least 8 characters" }]}
-      editFields={[...base, { name: "password", label: "New password", type: "password", hint: "Leave empty to keep the current password" }]}
+      fields={[
+        ...base,
+        {
+          name: "password",
+          label: "Password",
+          type: "password",
+          required: true,
+          hint: "At least 8 characters",
+        },
+      ]}
+      editFields={[
+        ...base,
+        {
+          name: "password",
+          label: "New password",
+          type: "password",
+          hint: "Leave empty to keep the current password",
+        },
+      ]}
       emptyValues={{ full_name: "", email: "", role: "seller", is_active: "true", password: "" }}
-      toValues={(u) => ({ full_name: u.full_name, email: u.email, role: u.role, is_active: u.is_active ? "true" : "false", password: "" })}
+      toValues={(u) => ({
+        full_name: u.full_name,
+        email: u.email,
+        role: u.role,
+        is_active: u.is_active ? "true" : "false",
+        password: "",
+      })}
       canDelete={(u) => u.id !== currentUserId && u.booking_count === 0}
       extraActions={[
         {
@@ -56,7 +87,8 @@ export function UsersManager({ rows, currentUserId }: { rows: UserWithUsage[]; c
           show: (u) => Boolean(u.is_active) && u.id !== currentUserId,
           confirm: {
             title: "Disable this account?",
-            message: (u) => `${u.full_name} will be logged out on their next action and cannot log in again until re enabled.`,
+            message: (u) =>
+              `${u.full_name} will be logged out on their next action and cannot log in again until re enabled.`,
             confirmLabel: "Disable",
           },
           request: (u) => ({

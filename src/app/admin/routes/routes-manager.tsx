@@ -15,14 +15,25 @@ export function RoutesManager({ rows }: { rows: RouteWithUsage[] }) {
       columns={[
         { header: "From", cell: (r) => <span className="font-medium">{r.origin}</span> },
         { header: "To", cell: (r) => <span className="font-medium">{r.destination}</span> },
-        { header: "Distance", cell: (r) => (r.distance_km != null ? `${r.distance_km} km` : "-"), align: "right" },
+        {
+          header: "Distance",
+          cell: (r) => (r.distance_km != null ? `${r.distance_km} km` : "-"),
+          align: "right",
+        },
         { header: "Base fare", cell: (r) => formatBaht(r.base_fare), align: "right" },
         { header: "Schedules", cell: (r) => r.schedule_count, align: "right" },
       ]}
       fields={[
         { name: "origin", label: "Origin", required: true, placeholder: "Bangkok" },
         { name: "destination", label: "Destination", required: true, placeholder: "Ayutthaya" },
-        { name: "distance_km", label: "Distance (km)", type: "number", step: "0.1", min: 0, hint: "Optional" },
+        {
+          name: "distance_km",
+          label: "Distance (km)",
+          type: "number",
+          step: "0.1",
+          min: 0,
+          hint: "Optional",
+        },
         { name: "base_fare", label: "Base fare (฿)", type: "number", step: "0.01", min: 0, required: true },
       ]}
       emptyValues={{ origin: "", destination: "", distance_km: "", base_fare: "" }}

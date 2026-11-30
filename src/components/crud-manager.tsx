@@ -135,7 +135,10 @@ export function CrudManager<T extends { id: number }>({
       return;
     }
     setFormOpen(false);
-    setNotice({ tone: "success", text: editing ? `The ${entity} was updated.` : `The ${entity} was created.` });
+    setNotice({
+      tone: "success",
+      text: editing ? `The ${entity} was updated.` : `The ${entity} was created.`,
+    });
     router.refresh();
   }
 
@@ -160,7 +163,10 @@ export function CrudManager<T extends { id: number }>({
     }
     setNotice({
       tone: "success",
-      text: pending.action === "delete" ? `The ${entity} was deleted.` : `Done: ${pending.action.label.toLowerCase()}.`,
+      text:
+        pending.action === "delete"
+          ? `The ${entity} was deleted.`
+          : `Done: ${pending.action.label.toLowerCase()}.`,
     });
     router.refresh();
   }
@@ -203,7 +209,10 @@ export function CrudManager<T extends { id: number }>({
 
       <Card bodyClassName="p-0">
         {rows.length === 0 ? (
-          <EmptyState message={`No ${entity}s yet.`} action={<Button onClick={openCreate}>Add the first {entity}</Button>} />
+          <EmptyState
+            message={`No ${entity}s yet.`}
+            action={<Button onClick={openCreate}>Add the first {entity}</Button>}
+          />
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-sm">
@@ -219,7 +228,10 @@ export function CrudManager<T extends { id: number }>({
                       {c.header}
                     </th>
                   ))}
-                  <th scope="col" className="px-4 py-3 text-right text-xs font-semibold tracking-wide text-slate-600 uppercase">
+                  <th
+                    scope="col"
+                    className="px-4 py-3 text-right text-xs font-semibold tracking-wide text-slate-600 uppercase"
+                  >
                     Actions
                   </th>
                 </tr>
@@ -228,7 +240,10 @@ export function CrudManager<T extends { id: number }>({
                 {rows.map((row) => (
                   <tr key={row.id} className="hover:bg-slate-50">
                     {columns.map((c) => (
-                      <td key={c.header} className={`px-4 py-3 whitespace-nowrap text-slate-800 text-${c.align ?? "left"}`}>
+                      <td
+                        key={c.header}
+                        className={`px-4 py-3 whitespace-nowrap text-slate-800 text-${c.align ?? "left"}`}
+                      >
                         {c.cell(row)}
                       </td>
                     ))}
@@ -240,7 +255,12 @@ export function CrudManager<T extends { id: number }>({
                         {extraActions
                           .filter((a) => !a.show || a.show(row))
                           .map((a) => (
-                            <Button key={a.label} variant="ghost" size="sm" onClick={() => setPending({ row, action: a })}>
+                            <Button
+                              key={a.label}
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => setPending({ row, action: a })}
+                            >
                               {a.label}
                             </Button>
                           ))}
@@ -307,7 +327,7 @@ export function CrudManager<T extends { id: number }>({
                     name={f.name}
                     checked={values[f.name] === "true"}
                     onChange={(e) => change(f.name, e.target.checked ? "true" : "false")}
-                    className="size-4 rounded border-slate-300 text-brand-600"
+                    className="text-brand-600 size-4 rounded border-slate-300"
                   />
                   {f.label}
                 </label>

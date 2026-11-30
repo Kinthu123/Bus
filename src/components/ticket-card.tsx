@@ -37,12 +37,12 @@ export function TicketCard({ t }: { t: TicketView }) {
       aria-label={`Ticket ${t.ticket_number}`}
       className="mx-auto max-w-2xl overflow-hidden rounded-[var(--radius-card)] border border-slate-300 bg-white shadow-sm print:shadow-none"
     >
-      <header className="flex items-center justify-between bg-brand-900 px-6 py-4 text-white print:bg-brand-900 print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
+      <header className="bg-brand-900 print:bg-brand-900 flex items-center justify-between px-6 py-4 text-white print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
         <div className="flex items-center gap-2.5">
           <BusIcon width={22} height={22} />
           <span className="font-semibold tracking-tight">BusGo Ticketing</span>
         </div>
-        <span className="text-xs font-medium tracking-widest text-brand-100 uppercase">Bus ticket</span>
+        <span className="text-brand-100 text-xs font-medium tracking-widest uppercase">Bus ticket</span>
       </header>
 
       <div className="grid gap-6 p-6 sm:grid-cols-[1fr_auto]">
@@ -72,9 +72,9 @@ export function TicketCard({ t }: { t: TicketView }) {
           </dl>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-1 rounded-[var(--radius-control)] bg-brand-50 px-8 py-4 text-center print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
-          <p className="text-xs font-medium tracking-wide text-brand-700 uppercase">Seat</p>
-          <p className="text-5xl font-bold text-brand-700">{t.seat_number}</p>
+        <div className="bg-brand-50 flex flex-col items-center justify-center gap-1 rounded-[var(--radius-control)] px-8 py-4 text-center print:[-webkit-print-color-adjust:exact] print:[print-color-adjust:exact]">
+          <p className="text-brand-700 text-xs font-medium tracking-wide uppercase">Seat</p>
+          <p className="text-brand-700 text-5xl font-bold">{t.seat_number}</p>
         </div>
       </div>
 

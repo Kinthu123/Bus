@@ -12,9 +12,18 @@ interface CardProps {
   bodyClassName?: string;
 }
 
-export function Card({ title, description, actions, children, className = "", bodyClassName = "p-5" }: CardProps) {
+export function Card({
+  title,
+  description,
+  actions,
+  children,
+  className = "",
+  bodyClassName = "p-5",
+}: CardProps) {
   return (
-    <section className={`rounded-[var(--radius-card)] border border-slate-200 bg-white shadow-sm ${className}`}>
+    <section
+      className={`rounded-[var(--radius-card)] border border-slate-200 bg-white shadow-sm ${className}`}
+    >
       {(title || actions) && (
         <header className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div>
@@ -31,7 +40,15 @@ export function Card({ title, description, actions, children, className = "", bo
 
 /* PageHeader --------------------------------------------------------- */
 
-export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -45,12 +62,22 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 /* StatCard ----------------------------------------------------------- */
 
-export function StatCard({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: string; icon?: ReactNode }) {
+export function StatCard({
+  label,
+  value,
+  hint,
+  icon,
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: string;
+  icon?: ReactNode;
+}) {
   return (
     <div className="rounded-[var(--radius-card)] border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <p className="text-sm font-medium text-slate-600">{label}</p>
-        {icon && <span className="rounded-lg bg-brand-50 p-2 text-brand-600">{icon}</span>}
+        {icon && <span className="bg-brand-50 text-brand-600 rounded-lg p-2">{icon}</span>}
       </div>
       <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{value}</p>
       {hint && <p className="mt-1 text-sm text-slate-500">{hint}</p>}
@@ -72,7 +99,9 @@ const badgeTones: Record<BadgeTone, string> = {
 
 export function Badge({ tone = "neutral", children }: { tone?: BadgeTone; children: ReactNode }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${badgeTones[tone]}`}>
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${badgeTones[tone]}`}
+    >
       {children}
     </span>
   );
@@ -88,7 +117,15 @@ const alertTones: Record<AlertTone, string> = {
   error: "border-red-200 bg-red-50 text-red-800",
 };
 
-export function Alert({ tone = "info", title, children }: { tone?: AlertTone; title?: string; children?: ReactNode }) {
+export function Alert({
+  tone = "info",
+  title,
+  children,
+}: {
+  tone?: AlertTone;
+  title?: string;
+  children?: ReactNode;
+}) {
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
@@ -102,10 +139,20 @@ export function Alert({ tone = "info", title, children }: { tone?: AlertTone; ti
 
 /* EmptyState --------------------------------------------------------- */
 
-export function EmptyState({ message, action, icon }: { message: string; action?: ReactNode; icon?: ReactNode }) {
+export function EmptyState({
+  message,
+  action,
+  icon,
+}: {
+  message: string;
+  action?: ReactNode;
+  icon?: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-      <span className="rounded-full bg-slate-100 p-3 text-slate-500">{icon ?? <InboxIcon width={24} height={24} />}</span>
+      <span className="rounded-full bg-slate-100 p-3 text-slate-500">
+        {icon ?? <InboxIcon width={24} height={24} />}
+      </span>
       <p className="text-sm text-slate-600">{message}</p>
       {action}
     </div>

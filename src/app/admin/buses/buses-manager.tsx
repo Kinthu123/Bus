@@ -35,7 +35,15 @@ export function BusesManager({ rows }: { rows: BusWithUsage[] }) {
             { value: "Sleeper", label: "Sleeper" },
           ],
         },
-        { name: "seat_count", label: "Seat count", type: "number", required: true, min: 1, max: 60, hint: "1 to 60" },
+        {
+          name: "seat_count",
+          label: "Seat count",
+          type: "number",
+          required: true,
+          min: 1,
+          max: 60,
+          hint: "1 to 60",
+        },
       ]}
       emptyValues={{ bus_name: "", plate_number: "", bus_type: "Standard", seat_count: "40" }}
       toValues={(b) => ({

@@ -66,7 +66,10 @@ export async function searchSchedules({ origin, destination, date }: SearchInput
     where.push("DATE(s.departure_at) = ?");
     params.push(date);
   }
-  const rows = await query<ScheduleRow>(`${BASE_SELECT} WHERE ${where.join(" AND ")} ${GROUP} ORDER BY s.departure_at`, params);
+  const rows = await query<ScheduleRow>(
+    `${BASE_SELECT} WHERE ${where.join(" AND ")} ${GROUP} ORDER BY s.departure_at`,
+    params,
+  );
   return normalise(rows);
 }
 
@@ -113,4 +116,3 @@ export async function assertBusFree(busId: number, departureAt: string, excludeI
     apiError(409, text, { departure_at: text });
   }
 }
-

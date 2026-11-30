@@ -19,7 +19,11 @@ export function BookingDetail({ booking, actions }: { booking: BookingRow; actio
       description={`Booked ${formatDateTime(booking.created_at)} by ${booking.seller_name}`}
       actions={
         <>
-          {booking.ticket_id ? <Badge tone="success">Ticket issued</Badge> : <Badge tone="warning">Ticket not issued</Badge>}
+          {booking.ticket_id ? (
+            <Badge tone="success">Ticket issued</Badge>
+          ) : (
+            <Badge tone="warning">Ticket not issued</Badge>
+          )}
           {actions}
         </>
       }

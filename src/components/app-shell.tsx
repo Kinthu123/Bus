@@ -46,9 +46,21 @@ const MENUS: Record<Role, NavItem[]> = {
 
 const ROLE_LABEL: Record<Role, string> = { admin: "Admin", seller: "Ticket Seller" };
 
+// Pages that are not menu items but belong to one (so the sidebar still shows where you are).
+const SECTION_ALIASES: Record<string, string> = {
+  "/seller/book": "/seller/search", // picking a seat is part of searching trips
+  "/admin/bookings": "/admin/reports", // booking details are opened from reports
+};
+
 function isActive(pathname: string, href: string) {
+  const alias = Object.entries(SECTION_ALIASES).find(
+    ([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+  const path = alias ? alias[1] : pathname;
   // Dashboards match exactly; other items also match their sub pages.
-  return href === "/admin" || href === "/seller" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+  return href === "/admin" || href === "/seller"
+    ? path === href
+    : path === href || path.startsWith(`${href}/`);
 }
 
 function Brand() {
@@ -109,7 +121,9 @@ export function AppShell({ user, children }: AppShellProps) {
               active ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5 hover:text-white"
             }`}
           >
-            {active && <span className="absolute inset-y-1.5 left-0 w-1 rounded-r bg-brand-500" aria-hidden="true" />}
+            {active && (
+              <span className="bg-brand-500 absolute inset-y-1.5 left-0 w-1 rounded-r" aria-hidden="true" />
+            )}
             <Icon />
             {item.label}
           </Link>
@@ -123,7 +137,7 @@ export function AppShell({ user, children }: AppShellProps) {
       <div className="px-3">
         <p className="truncate text-sm font-medium text-white">{user.full_name}</p>
         <p className="truncate text-xs text-slate-300">{user.email}</p>
-        <span className="mt-2 inline-flex rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-brand-100">
+        <span className="text-brand-100 mt-2 inline-flex rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium">
           {ROLE_LABEL[user.role]}
         </span>
       </div>
@@ -134,7 +148,7 @@ export function AppShell({ user, children }: AppShellProps) {
   return (
     <div className="min-h-screen lg:flex">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col gap-6 bg-brand-900 p-4 lg:sticky lg:top-0 lg:flex lg:h-screen print:hidden">
+      <aside className="bg-brand-900 hidden w-64 shrink-0 flex-col gap-6 p-4 lg:sticky lg:top-0 lg:flex lg:h-screen print:hidden">
         <div className="px-2 pt-2">
           <Brand />
         </div>
@@ -143,7 +157,7 @@ export function AppShell({ user, children }: AppShellProps) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between bg-brand-900 px-4 py-3 lg:hidden print:hidden">
+      <header className="bg-brand-900 sticky top-0 z-30 flex items-center justify-between px-4 py-3 lg:hidden print:hidden">
         <Brand />
         <button
           type="button"
@@ -157,7 +171,7 @@ export function AppShell({ user, children }: AppShellProps) {
         </button>
       </header>
       {open && (
-        <div id="mobile-nav" className="flex flex-col gap-4 bg-brand-900 px-4 pb-4 lg:hidden print:hidden">
+        <div id="mobile-nav" className="bg-brand-900 flex flex-col gap-4 px-4 pb-4 lg:hidden print:hidden">
           {nav}
           {userBlock}
         </div>

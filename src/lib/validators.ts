@@ -9,7 +9,10 @@ const trimmed = (label: string, max: number) =>
     .min(1, `${label} is required.`)
     .max(max, `${label} must be at most ${max} characters.`);
 
-const money = z.coerce.number({ error: "Enter an amount." }).min(0, "Must be 0 or more.").max(99999999, "Too large.");
+const money = z.coerce
+  .number({ error: "Enter an amount." })
+  .min(0, "Must be 0 or more.")
+  .max(99999999, "Too large.");
 
 /** "2026-12-01T08:00" (datetime-local) or "2026-12-01 08:00:00" → "2026-12-01 08:00:00" */
 const localDateTime = z
@@ -29,7 +32,9 @@ export const BookingSchema = z.object({
     .string()
     .trim()
     .regex(/^[0-9+\-\s]{6,20}$/, "Enter a valid phone number (digits, 6 to 20)."),
-  customer_email: z.union([z.literal(""), z.string().trim().email("Enter a valid email or leave it empty.").max(150)]).optional(),
+  customer_email: z
+    .union([z.literal(""), z.string().trim().email("Enter a valid email or leave it empty.").max(150)])
+    .optional(),
   payment_method: z.enum(["cash", "card", "qr"], { error: "Pick a payment method." }),
 });
 
@@ -48,7 +53,9 @@ export const RouteSchema = z
   .object({
     origin: trimmed("Origin", 100),
     destination: trimmed("Destination", 100),
-    distance_km: z.union([z.literal(""), z.null(), z.coerce.number().min(0, "Must be 0 or more.").max(99999)]).optional(),
+    distance_km: z
+      .union([z.literal(""), z.null(), z.coerce.number().min(0, "Must be 0 or more.").max(99999)])
+      .optional(),
     base_fare: money,
   })
   .refine((r) => r.origin.toLowerCase() !== r.destination.toLowerCase(), {
@@ -70,7 +77,10 @@ export const ScheduleSchema = z
     message: "Arrival must be after departure.",
   });
 
-const password = z.string().min(8, "Password must be at least 8 characters.").max(72, "Password is too long.");
+const password = z
+  .string()
+  .min(8, "Password must be at least 8 characters.")
+  .max(72, "Password is too long.");
 
 export const UserCreateSchema = z.object({
   full_name: trimmed("Full name", 100),

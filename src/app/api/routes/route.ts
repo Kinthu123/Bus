@@ -17,7 +17,12 @@ export const POST = withErrors(async (request: Request) => {
   try {
     const result = await execute(
       "INSERT INTO routes (origin, destination, distance_km, base_fare) VALUES (?, ?, ?, ?)",
-      [r.origin, r.destination, r.distance_km === "" || r.distance_km == null ? null : r.distance_km, r.base_fare],
+      [
+        r.origin,
+        r.destination,
+        r.distance_km === "" || r.distance_km == null ? null : r.distance_km,
+        r.base_fare,
+      ],
     );
     return json({ id: result.insertId }, 201);
   } catch (error) {

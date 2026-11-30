@@ -13,18 +13,18 @@ Clean transit dashboard. White and slate surfaces, one deep blue brand color, st
 
 ## Color
 
-| Role | Token / class | Hex |
-|---|---|---|
-| Brand soft background | `brand-50` | `#eff6ff` |
-| Brand badge / hover | `brand-100` | `#dbeafe` |
-| Primary (buttons, links, active) | `brand-600` | `#1d4ed8` |
-| Primary hover | `brand-700` | `#1e40af` |
-| Sidebar, login brand panel | `brand-900` | `#172554` |
-| Text / muted text | `slate-900` / `slate-600` | |
-| Borders / page background | `slate-200` / `slate-50` | |
-| Success (confirmed, issued) | `emerald-700` on `emerald-50` | |
-| Warning (not issued) | `amber-800` on `amber-50` | |
-| Danger (errors, cancelled, delete) | `red-700` on `red-50`, buttons `red-600` | |
+| Role                               | Token / class                            | Hex       |
+| ---------------------------------- | ---------------------------------------- | --------- |
+| Brand soft background              | `brand-50`                               | `#eff6ff` |
+| Brand badge / hover                | `brand-100`                              | `#dbeafe` |
+| Primary (buttons, links, active)   | `brand-600`                              | `#1d4ed8` |
+| Primary hover                      | `brand-700`                              | `#1e40af` |
+| Sidebar, login brand panel         | `brand-900`                              | `#172554` |
+| Text / muted text                  | `slate-900` / `slate-600`                |           |
+| Borders / page background          | `slate-200` / `slate-50`                 |           |
+| Success (confirmed, issued)        | `emerald-700` on `emerald-50`            |           |
+| Warning (not issued)               | `amber-800` on `amber-50`                |           |
+| Danger (errors, cancelled, delete) | `red-700` on `red-50`, buttons `red-600` |           |
 
 All text pairs meet WCAG AA 4.5:1.
 
@@ -45,20 +45,20 @@ Page title `text-2xl font-semibold`; section title `text-lg font-semibold`; body
 
 ## Components (`src/components/ui/`)
 
-| Component | Notes |
-|---|---|
-| `Button` | `primary`, `secondary`, `danger`, `ghost`; `sm`, `md`; `loading`; renders a `Link` when given `href` |
-| `Input`, `Select`, `Textarea` | label above, hint or error below, `aria-invalid` + `aria-describedby` wired |
-| `Card` | optional title and actions header, body |
-| `Table` | header row, row hover, numbers right aligned, empty slot |
-| `Badge` | `neutral`, `brand`, `success`, `warning`, `danger` |
-| `Alert` | `info`, `success`, `error` (`role="alert"`) |
-| `PageHeader` | title, description, actions |
-| `StatCard` | label, big value, hint |
-| `EmptyState` | icon, message, optional action |
-| `ConfirmDialog` | native `<dialog>`, used before deletes and cancels |
-| `SeatGrid` | seats in rows of 2 + aisle + 2; taken disabled, selected brand filled; each seat labelled |
-| `TicketCard` | boarding pass; prints alone on one page |
+| Component                     | Notes                                                                                                |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Button`                      | `primary`, `secondary`, `danger`, `ghost`; `sm`, `md`; `loading`; renders a `Link` when given `href` |
+| `Input`, `Select`, `Textarea` | label above, hint or error below, `aria-invalid` + `aria-describedby` wired                          |
+| `Card`                        | optional title and actions header, body                                                              |
+| `Table`                       | header row, row hover, numbers right aligned, empty slot                                             |
+| `Badge`                       | `neutral`, `brand`, `success`, `warning`, `danger`                                                   |
+| `Alert`                       | `info`, `success`, `error` (`role="alert"`)                                                          |
+| `PageHeader`                  | title, description, actions                                                                          |
+| `StatCard`                    | label, big value, hint                                                                               |
+| `EmptyState`                  | icon, message, optional action                                                                       |
+| `ConfirmDialog`               | native `<dialog>`, used before deletes and cancels                                                   |
+| `SeatGrid`                    | seats in rows of 2 + aisle + 2; taken disabled, selected brand filled; each seat labelled            |
+| `TicketCard`                  | boarding pass; prints alone on one page                                                              |
 
 ## States
 

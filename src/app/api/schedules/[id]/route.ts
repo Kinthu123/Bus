@@ -24,8 +24,13 @@ export const PUT = withErrors(async (request: Request, ctx: Ctx) => {
 
   if (current.booked > 0 && s.bus_id !== current.bus_id) {
     // A new bus must still have every booked seat number.
-    const [bus] = await query<{ seat_count: number }>("SELECT seat_count FROM buses WHERE id = ?", [s.bus_id]);
-    const [max] = await query<{ m: number }>("SELECT MAX(seat_number) AS m FROM bookings WHERE schedule_id = ?", [id]);
+    const [bus] = await query<{ seat_count: number }>("SELECT seat_count FROM buses WHERE id = ?", [
+      s.bus_id,
+    ]);
+    const [max] = await query<{ m: number }>(
+      "SELECT MAX(seat_number) AS m FROM bookings WHERE schedule_id = ?",
+      [id],
+    );
     if (!bus || bus.seat_count < Number(max?.m ?? 0)) {
       const text = `Seat ${max?.m} is booked on this trip; pick a bus with at least that many seats.`;
       apiError(409, text, { bus_id: text });
@@ -59,6 +64,8 @@ export const DELETE = withErrors(async (_req: Request, ctx: Ctx) => {
     if (result.affectedRows === 0) apiError(404, "Schedule not found.");
     return json({ ok: true });
   } catch (error) {
-    rethrowDbConflict(error, { inUse: "This trip already has bookings, so it cannot be deleted. Cancel it instead." });
+    rethrowDbConflict(error, {
+      inUse: "This trip already has bookings, so it cannot be deleted. Cancel it instead.",
+    });
   }
 });

@@ -23,7 +23,9 @@ export function json<T>(data: T, status = 200) {
 
 /** MySQL error codes we turn into friendly messages. */
 export function mysqlErrorCode(error: unknown): string | undefined {
-  return typeof error === "object" && error !== null && "code" in error ? String((error as { code: unknown }).code) : undefined;
+  return typeof error === "object" && error !== null && "code" in error
+    ? String((error as { code: unknown }).code)
+    : undefined;
 }
 
 type Handler<C> = (request: Request, context: C) => Promise<Response>;
@@ -35,7 +37,10 @@ export function withErrors<C>(handler: Handler<C>): Handler<C> {
       return await handler(request, context);
     } catch (error) {
       if (error instanceof ApiError) {
-        return json({ error: error.message, ...(error.fields ? { fields: error.fields } : {}) }, error.status);
+        return json(
+          { error: error.message, ...(error.fields ? { fields: error.fields } : {}) },
+          error.status,
+        );
       }
       if (error instanceof ZodError) {
         const fields: Record<string, string> = {};
@@ -71,7 +76,10 @@ export function parseId(raw: string): number {
  * Turn the two MySQL errors admins can trigger into clear 409 messages:
  * duplicate unique value (1062) and deleting a row other rows still use (1451).
  */
-export function rethrowDbConflict(error: unknown, messages: { duplicate?: [field: string, text: string]; inUse?: string }): never {
+export function rethrowDbConflict(
+  error: unknown,
+  messages: { duplicate?: [field: string, text: string]; inUse?: string },
+): never {
   const code = mysqlErrorCode(error);
   if (code === "ER_DUP_ENTRY" && messages.duplicate) {
     const [field, text] = messages.duplicate;

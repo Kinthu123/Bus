@@ -17,7 +17,7 @@ export function BookingsTable({
     {
       header: "Booking",
       cell: (b) => (
-        <Link href={`${basePath}/${b.id}`} className="font-mono font-medium text-brand-700 hover:underline">
+        <Link href={`${basePath}/${b.id}`} className="text-brand-700 font-mono font-medium hover:underline">
           {b.booking_code}
         </Link>
       ),
@@ -32,7 +32,8 @@ export function BookingsTable({
     { header: "Fare", cell: (b) => formatBaht(b.fare_paid), align: "right" },
     {
       header: "Ticket",
-      cell: (b) => (b.ticket_id ? <Badge tone="success">Issued</Badge> : <Badge tone="warning">Not issued</Badge>),
+      cell: (b) =>
+        b.ticket_id ? <Badge tone="success">Issued</Badge> : <Badge tone="warning">Not issued</Badge>,
     },
   ];
   return (

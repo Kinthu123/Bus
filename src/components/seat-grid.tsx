@@ -34,7 +34,7 @@ export function SeatGrid({ seatCount, taken, selected, onSelect }: SeatGridProps
             ? "cursor-not-allowed border-slate-200 bg-slate-200 text-slate-400 line-through"
             : isSelected
               ? "border-brand-700 bg-brand-600 text-white shadow-sm"
-              : "border-slate-300 bg-white text-slate-700 hover:border-brand-600 hover:bg-brand-50"
+              : "hover:border-brand-600 hover:bg-brand-50 border-slate-300 bg-white text-slate-700"
         }`}
       >
         {seat}
@@ -62,7 +62,7 @@ export function SeatGrid({ seatCount, taken, selected, onSelect }: SeatGridProps
           <span className="size-3 rounded border border-slate-300 bg-white" aria-hidden="true" /> Available
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="size-3 rounded bg-brand-600" aria-hidden="true" /> Selected
+          <span className="bg-brand-600 size-3 rounded" aria-hidden="true" /> Selected
         </li>
         <li className="flex items-center gap-1.5">
           <span className="size-3 rounded bg-slate-200" aria-hidden="true" /> Taken

@@ -9,7 +9,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const { next } = await searchParams;
   return (
     <main className="grid min-h-screen lg:grid-cols-2">
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-brand-900 p-12 text-white lg:flex">
+      <section className="bg-brand-900 relative hidden flex-col justify-between overflow-hidden p-12 text-white lg:flex">
         <div className="flex items-center gap-2.5">
           <span className="rounded-lg bg-white/10 p-1.5">
             <BusIcon width={24} height={24} />
@@ -18,19 +18,24 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         </div>
         <div>
           <BusIllustration className="w-full max-w-md" />
-          <h2 className="mt-10 text-3xl font-semibold tracking-tight">Fast, simple bus ticketing for the counter.</h2>
-          <p className="mt-3 max-w-md text-brand-100">
+          <h2 className="mt-10 text-3xl font-semibold tracking-tight">
+            Fast, simple bus ticketing for the counter.
+          </h2>
+          <p className="text-brand-100 mt-3 max-w-md">
             Manage buses, routes, and schedules. Book seats, issue tickets, and track sales in one place.
           </p>
         </div>
-        <p className="text-sm text-brand-200">DIT205 Bus Ticket Booking System</p>
-        <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-brand-600/30 blur-3xl" aria-hidden="true" />
+        <p className="text-brand-200 text-sm">DIT205 Bus Ticket Booking System</p>
+        <div
+          className="bg-brand-600/30 pointer-events-none absolute -top-24 -right-24 size-72 rounded-full blur-3xl"
+          aria-hidden="true"
+        />
       </section>
 
       <section className="flex items-center justify-center p-6 sm:p-12">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <span className="rounded-lg bg-brand-600 p-1.5 text-white">
+            <span className="bg-brand-600 rounded-lg p-1.5 text-white">
               <BusIcon width={22} height={22} />
             </span>
             <span className="text-lg font-semibold tracking-tight">BusGo Ticketing</span>

@@ -20,13 +20,20 @@ export default async function SearchPage({ searchParams }: PageProps<"/seller/se
 
   const [cities, schedules] = await Promise.all([
     routeCities(),
-    searchSchedules({ origin: origin || undefined, destination: destination || undefined, date: date || undefined }),
+    searchSchedules({
+      origin: origin || undefined,
+      destination: destination || undefined,
+      date: date || undefined,
+    }),
   ]);
   const filtered = Boolean(origin || destination || date);
 
   return (
     <>
-      <PageHeader title="Search trips" description="Find an upcoming trip, then pick a seat for the customer." />
+      <PageHeader
+        title="Search trips"
+        description="Find an upcoming trip, then pick a seat for the customer."
+      />
 
       <Card className="mb-6">
         <form method="get" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
@@ -72,7 +79,11 @@ export default async function SearchPage({ searchParams }: PageProps<"/seller/se
       </Card>
 
       <Card
-        title={filtered ? `${schedules.length} matching trip${schedules.length === 1 ? "" : "s"}` : "All upcoming trips"}
+        title={
+          filtered
+            ? `${schedules.length} matching trip${schedules.length === 1 ? "" : "s"}`
+            : "All upcoming trips"
+        }
         bodyClassName="p-0"
       >
         {schedules.length === 0 ? (
@@ -87,25 +98,36 @@ export default async function SearchPage({ searchParams }: PageProps<"/seller/se
                     <p className="text-sm text-slate-500">{formatDate(s.departure_at)}</p>
                     <p className="text-lg font-semibold text-slate-900">
                       {formatTime(s.departure_at)}
-                      {s.arrival_at && <span className="text-sm font-normal text-slate-500"> → {formatTime(s.arrival_at)}</span>}
+                      {s.arrival_at && (
+                        <span className="text-sm font-normal text-slate-500">
+                          {" "}
+                          → {formatTime(s.arrival_at)}
+                        </span>
+                      )}
                     </p>
                   </div>
                   <div className="min-w-48 flex-1">
                     <p className="flex items-center gap-2 font-medium text-slate-900">
-                      {s.origin} <ArrowRightIcon width={16} height={16} className="text-slate-400" /> {s.destination}
+                      {s.origin} <ArrowRightIcon width={16} height={16} className="text-slate-400" />{" "}
+                      {s.destination}
                     </p>
                     <p className="text-sm text-slate-500">
-                      {s.bus_name} · <span className="font-mono">{s.plate_number}</span> · <Badge tone="neutral">{s.bus_type}</Badge>
+                      {s.bus_name} · <span className="font-mono">{s.plate_number}</span> ·{" "}
+                      <Badge tone="neutral">{s.bus_type}</Badge>
                     </p>
                   </div>
                   <div className="w-40 text-right">
                     <p className="text-lg font-semibold text-slate-900">{formatBaht(s.fare)}</p>
-                    <p className={`text-sm ${full ? "text-red-700" : s.seats_left <= 5 ? "text-amber-700" : "text-emerald-700"}`}>
+                    <p
+                      className={`text-sm ${full ? "text-red-700" : s.seats_left <= 5 ? "text-amber-700" : "text-emerald-700"}`}
+                    >
                       {full ? "Full" : `${s.seats_left} of ${s.seat_count} seats left`}
                     </p>
                   </div>
                   {full ? (
-                    <span className={buttonClasses("secondary", "md", "pointer-events-none opacity-50")}>Full</span>
+                    <span className={buttonClasses("secondary", "md", "pointer-events-none opacity-50")}>
+                      Full
+                    </span>
                   ) : (
                     <Link href={`/seller/book/${s.id}`} className={buttonClasses("primary", "md")}>
                       Select

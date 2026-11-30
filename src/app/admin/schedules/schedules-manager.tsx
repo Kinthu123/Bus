@@ -27,19 +27,30 @@ export function SchedulesManager({ rows, showAll, buses, routes }: Props) {
       endpoint="/api/schedules"
       rows={rows}
       toolbar={
-        <Link href={showAll ? "/admin/schedules" : "/admin/schedules?all=1"} className={buttonClasses("secondary", "md")}>
+        <Link
+          href={showAll ? "/admin/schedules" : "/admin/schedules?all=1"}
+          className={buttonClasses("secondary", "md")}
+        >
           {showAll ? "Upcoming only" : "Show past trips"}
         </Link>
       }
       columns={[
-        { header: "Departure", cell: (s) => <span className="font-medium">{formatDateTime(s.departure_at)}</span> },
+        {
+          header: "Departure",
+          cell: (s) => <span className="font-medium">{formatDateTime(s.departure_at)}</span>,
+        },
         { header: "Route", cell: (s) => `${s.origin} → ${s.destination}` },
         { header: "Bus", cell: (s) => s.bus_name },
         { header: "Fare", cell: (s) => formatBaht(s.fare), align: "right" },
         { header: "Booked", cell: (s) => `${s.booked} / ${s.seat_count}`, align: "right" },
         {
           header: "Status",
-          cell: (s) => (s.status === "cancelled" ? <Badge tone="danger">Cancelled</Badge> : <Badge tone="success">Scheduled</Badge>),
+          cell: (s) =>
+            s.status === "cancelled" ? (
+              <Badge tone="danger">Cancelled</Badge>
+            ) : (
+              <Badge tone="success">Scheduled</Badge>
+            ),
         },
       ]}
       fields={[
@@ -72,7 +83,14 @@ export function SchedulesManager({ rows, showAll, buses, routes }: Props) {
           ],
         },
       ]}
-      emptyValues={{ route_id: "", bus_id: "", departure_at: "", arrival_at: "", fare: "", status: "scheduled" }}
+      emptyValues={{
+        route_id: "",
+        bus_id: "",
+        departure_at: "",
+        arrival_at: "",
+        fare: "",
+        status: "scheduled",
+      }}
       toValues={(s) => ({
         route_id: String(s.route_id),
         bus_id: String(s.bus_id),
@@ -82,7 +100,9 @@ export function SchedulesManager({ rows, showAll, buses, routes }: Props) {
         status: s.status,
       })}
       onFieldChange={(name, value, values) =>
-        name === "route_id" && fareByRoute.has(value) ? { ...values, fare: fareByRoute.get(value) ?? values.fare } : values
+        name === "route_id" && fareByRoute.has(value)
+          ? { ...values, fare: fareByRoute.get(value) ?? values.fare }
+          : values
       }
       canDelete={(s) => s.booked === 0}
       extraActions={[

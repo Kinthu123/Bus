@@ -21,7 +21,13 @@ export const PUT = withErrors(async (request: Request, ctx: Ctx) => {
   try {
     const result = await execute(
       "UPDATE routes SET origin = ?, destination = ?, distance_km = ?, base_fare = ? WHERE id = ?",
-      [r.origin, r.destination, r.distance_km === "" || r.distance_km == null ? null : r.distance_km, r.base_fare, id],
+      [
+        r.origin,
+        r.destination,
+        r.distance_km === "" || r.distance_km == null ? null : r.distance_km,
+        r.base_fare,
+        id,
+      ],
     );
     if (result.affectedRows === 0) apiError(404, "Route not found.");
     return json({ id });

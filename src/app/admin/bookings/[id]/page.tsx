@@ -22,7 +22,7 @@ export default async function AdminBookingPage({ params }: PageProps<"/admin/boo
         <PageHeader
           title="Booking"
           actions={
-            <Link href="/admin/reports" className="text-sm font-medium text-brand-700 hover:underline">
+            <Link href="/admin/reports" className="text-brand-700 text-sm font-medium hover:underline">
               ← Back to reports
             </Link>
           }

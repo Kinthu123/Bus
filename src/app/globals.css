@@ -28,7 +28,7 @@ body {
 
 /* Visible focus for keyboard users everywhere (WCAG AA). */
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-brand-600;
+  @apply outline-brand-600 outline-2 outline-offset-2;
 }
 
 dialog::backdrop {

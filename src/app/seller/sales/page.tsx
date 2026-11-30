@@ -26,8 +26,18 @@ export default async function SellerSalesPage() {
           hint={`${summary.today_count} booking${summary.today_count === 1 ? "" : "s"}`}
           icon={<CoinsIcon />}
         />
-        <StatCard label="This month" value={formatBaht(summary.month_total)} hint={`${summary.month_count} bookings`} icon={<CoinsIcon />} />
-        <StatCard label="All time" value={formatBaht(summary.all_total)} hint={`${summary.all_count} bookings`} icon={<TicketIcon />} />
+        <StatCard
+          label="This month"
+          value={formatBaht(summary.month_total)}
+          hint={`${summary.month_count} bookings`}
+          icon={<CoinsIcon />}
+        />
+        <StatCard
+          label="All time"
+          value={formatBaht(summary.all_total)}
+          hint={`${summary.all_count} bookings`}
+          icon={<TicketIcon />}
+        />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">

@@ -15,17 +15,17 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 2 | Coding standards & tooling | Foundation | done |
 | 3 | Data model | Foundation | in-progress |
 | 4 | Design system & UI foundation | Foundation | in-progress |
-| 5 | Login, logout & role access | Slice 1 | in-progress |
-| 6 | Schedule search | Slice 1 | in-progress |
-| 7 | Booking with seat pick | Slice 1 | in-progress |
-| 8 | Ticket issue | Slice 1 | in-progress |
-| 9 | Bus management | Slice 2 | in-progress |
-| 10 | Route management | Slice 2 | in-progress |
-| 11 | Schedule management | Slice 2 | in-progress |
-| 12 | User management | Slice 2 | in-progress |
-| 13 | Dashboards | Slice 3 | in-progress |
-| 14 | Seller booking & sales records | Slice 3 | in-progress |
-| 15 | Admin booking & sales reports | Slice 3 | in-progress |
+| 5 | Login, logout & role access | Slice 1 | done |
+| 6 | Schedule search | Slice 1 | done |
+| 7 | Booking with seat pick | Slice 1 | done |
+| 8 | Ticket issue | Slice 1 | done |
+| 9 | Bus management | Slice 2 | done |
+| 10 | Route management | Slice 2 | done |
+| 11 | Schedule management | Slice 2 | done |
+| 12 | User management | Slice 2 | done |
+| 13 | Dashboards | Slice 3 | done |
+| 14 | Seller booking & sales records | Slice 3 | done |
+| 15 | Admin booking & sales reports | Slice 3 | done |
 | 16 | Cloud deployment & submission | Slice 4 | in-progress |
 
 ## Foundations
@@ -35,7 +35,7 @@ Record the stack the course asks for and scaffold a runnable app so every slice 
 **Done when:** the stack is recorded in a spec, and the scaffold boots locally, talks to a local database, and passes a production build.
 - [x] Decide the stack (spec): `/architect stack & architecture`
 - [x] Scaffold from the decision: `/develop stack & architecture`
-- [ ] Verify it: `/check verify stack & architecture`
+- [ ] Verify it: `/check verify stack & architecture` (AC-1, AC-2, AC-4 pass; AC-3 TLS to TiDB is blocked until the cloud database exists)
 Spec [0001](../specs/0001-stack-architecture.md) · code in `src/`, `next.config.ts`, `.env.example`
 
 ### 2. Coding standards & tooling · done
@@ -54,7 +54,7 @@ Users with roles, buses, routes, schedules, bookings (one seat each), and ticket
    - [x] Seed data: hashed test users, Thai routes, upcoming schedules, sample bookings (AC-6, AC-7)
    - [x] Bangkok time zone on connections + shared row types (AC-8)
    - [ ] Imported and checked in XAMPP phpMyAdmin (AC-1, AC-3, AC-4)
-- [ ] Verify it: `/check verify data model`
+- [ ] Verify it: `/check verify data model` (AC-1, AC-3 to AC-8 pass on MariaDB 10.4; AC-2 TiDB import is blocked until the cloud database exists)
 Spec [0002](../specs/0002-data-model.md) · code in `database/bus_booking.sql`, `src/lib/db.ts`, `src/lib/types.ts`
 
 ### 4. Design system & UI foundation · in-progress
@@ -66,12 +66,12 @@ A clean, consistent look for a staff facing back office: layout shell with role 
    - [x] Base components + icons (AC-4, AC-8)
    - [x] App shell with role menus + login layout (AC-2, AC-3, AC-5)
    - [x] SeatGrid + TicketCard with print styles (AC-6, AC-7)
-- [ ] Verify it: `/check verify design system & UI foundation`
+- [ ] Verify it: `/check verify design system & UI foundation` (AC-1 to AC-6 and AC-8 pass; AC-7 shell hides in print, but the one page print preview still needs a manual check)
 Spec [0003](../specs/0003-design-system-ui-foundation.md) · code in `design.md`, `src/app/globals.css`, `src/components/`
 
 ## Slice 1: Core booking thread
 
-### 5. Login, logout & role access · in-progress
+### 5. Login, logout & role access · done
 Email and password sign in with hashed passwords, a signed session token, and role based access for Admin and Ticket Seller.
 **Done when:** each role lands on its own dashboard after login; logout returns to the login page; a logged out visit to a protected page redirects to login; a Seller calling an Admin only page or API gets access denied.
 - [x] Design it (spec): `/architect login, logout & role access`
@@ -80,81 +80,81 @@ Email and password sign in with hashed passwords, a signed session token, and ro
    - [x] Login, logout, me APIs (AC-1, AC-2, AC-3)
    - [x] Proxy redirects (AC-4, AC-5, AC-9)
    - [x] Login form, role layouts, 403 page (AC-1, AC-3, AC-5, AC-7)
-- [ ] Verify it: `/check verify login, logout & role access`
+- [x] Verify it: `/check verify login, logout & role access`
 Spec [0004](../specs/0004-login-logout-role-access.md) · code in `src/lib/session.ts`, `src/lib/auth.ts`, `src/proxy.ts`, `src/app/api/auth/`, `src/app/login/`
 
-### 6. Schedule search · in-progress
+### 6. Schedule search · done
 The Seller searches by departure, destination, and date and sees matching trips with time, bus, fare, and seats left.
 **Done when:** a search returns only matching schedules with seats left shown; no results shows an empty state.
 - [x] Build it: `/develop schedule search`
-- [ ] Verify it: `/check verify schedule search`
+- [x] Verify it: `/check verify schedule search`
 code in `src/lib/schedules.ts`, `src/app/seller/search/`, `src/app/api/schedules/search/`
 
-### 7. Booking with seat pick · in-progress
+### 7. Booking with seat pick · done
 The Seller opens a schedule, picks a free seat number, enters customer details, and confirms.
 **Done when:** taken seats cannot be picked; a confirmed booking is saved with the seller who made it; booking the same seat twice fails with a clear message.
 - [x] Build it: `/develop booking with seat pick`
-- [ ] Verify it: `/check verify booking with seat pick`
+- [x] Verify it: `/check verify booking with seat pick`
 code in `src/lib/bookings.ts`, `src/app/seller/book/`, `src/app/api/bookings/`
 
-### 8. Ticket issue · in-progress
+### 8. Ticket issue · done
 After a booking, the Seller issues a ticket with a ticket number that can be shown or printed.
 **Done when:** issuing creates a ticket number once per booking; the ticket page shows customer, route, date, time, bus, seat, and fare, and prints cleanly.
 - [x] Build it: `/develop ticket issue`
-- [ ] Verify it: `/check verify ticket issue`
+- [x] Verify it: `/check verify ticket issue`
 code in `src/components/ticket-card.tsx`, `src/app/seller/bookings/[id]/`, `src/app/api/bookings/[id]/ticket/`
 
 ## Slice 2: Admin management
 
-### 9. Bus management · in-progress
+### 9. Bus management · done
 Admin lists, adds, edits, and deletes buses (plate number, name, type, seat count).
 **Done when:** Admin can create, edit, and delete a bus; a Seller can view buses but any create, edit, or delete is denied.
 - [x] Build it: `/develop bus management`
-- [ ] Verify it: `/check verify bus management`
+- [x] Verify it: `/check verify bus management`
 code in `src/app/admin/buses/`, `src/app/seller/buses/`, `src/app/api/buses/`
 
-### 10. Route management · in-progress
+### 10. Route management · done
 Admin manages routes (origin, destination, distance, base fare).
 **Done when:** Admin can create, edit, and delete a route; Sellers cannot change routes.
 - [x] Build it: `/develop route management`
-- [ ] Verify it: `/check verify route management`
+- [x] Verify it: `/check verify route management`
 code in `src/app/admin/routes/`, `src/app/api/routes/`
 
-### 11. Schedule management · in-progress
+### 11. Schedule management · done
 Admin creates trips by joining a bus and a route with a departure date, time, and fare.
 **Done when:** Admin can create, edit, and cancel a schedule; a new schedule shows up in the Seller's search right away.
 - [x] Build it: `/develop schedule management`
-- [ ] Verify it: `/check verify schedule management`
+- [x] Verify it: `/check verify schedule management`
 code in `src/app/admin/schedules/`, `src/app/api/schedules/`
 
-### 12. User management · in-progress
+### 12. User management · done
 Admin lists users, creates Ticket Seller or Admin accounts, edits them, assigns roles, and disables accounts.
 **Done when:** Admin can create and edit a user and change its role; a disabled user cannot log in; a Seller opening user management gets access denied.
 - [x] Build it: `/develop user management`
-- [ ] Verify it: `/check verify user management`
+- [x] Verify it: `/check verify user management`
 code in `src/app/admin/users/`, `src/app/api/users/`
 
 ## Slice 3: Records and reports
 
-### 13. Dashboards · in-progress
+### 13. Dashboards · done
 A landing page per role with the numbers that matter (Admin: totals for buses, routes, schedules, bookings, revenue; Seller: today's bookings and sales).
 **Done when:** each dashboard shows live counts from the database for that role.
 - [x] Build it: `/develop dashboards`
-- [ ] Verify it: `/check verify dashboards`
+- [x] Verify it: `/check verify dashboards`
 code in `src/app/admin/page.tsx`, `src/app/seller/page.tsx`, `src/lib/reports.ts`
 
-### 14. Seller booking & sales records · in-progress
+### 14. Seller booking & sales records · done
 The Seller sees only their own bookings and sales totals.
 **Done when:** a new booking appears in the Seller's list right away; the Seller never sees another seller's bookings.
 - [x] Build it: `/develop seller booking & sales records`
-- [ ] Verify it: `/check verify seller booking & sales records`
+- [x] Verify it: `/check verify seller booking & sales records`
 code in `src/app/seller/bookings/`, `src/app/seller/sales/`
 
-### 15. Admin booking & sales reports · in-progress
+### 15. Admin booking & sales reports · done
 Admin sees every booking with filters by date and seller, plus revenue totals.
 **Done when:** a booking a Seller just made appears in the Admin report; totals match the listed bookings.
 - [x] Build it: `/develop admin booking & sales reports`
-- [ ] Verify it: `/check verify admin booking & sales reports`
+- [x] Verify it: `/check verify admin booking & sales reports`
 code in `src/app/admin/reports/`, `src/app/admin/bookings/`
 
 ## Slice 4: Ship it

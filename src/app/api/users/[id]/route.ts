@@ -43,6 +43,8 @@ export const DELETE = withErrors(async (_req: Request, ctx: Ctx) => {
     if (result.affectedRows === 0) apiError(404, "User not found.");
     return json({ ok: true });
   } catch (error) {
-    rethrowDbConflict(error, { inUse: "This user has bookings, tickets, or schedules on record. Disable the account instead." });
+    rethrowDbConflict(error, {
+      inUse: "This user has bookings, tickets, or schedules on record. Disable the account instead.",
+    });
   }
 });

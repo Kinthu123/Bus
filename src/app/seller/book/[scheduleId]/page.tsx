@@ -23,7 +23,7 @@ export default async function BookPage({ params }: PageProps<"/seller/book/[sche
         title="Book a seat"
         description="Pick a free seat, enter the customer's details, and confirm."
         actions={
-          <Link href="/seller/search" className="text-sm font-medium text-brand-700 hover:underline">
+          <Link href="/seller/search" className="text-brand-700 text-sm font-medium hover:underline">
             ← Back to search
           </Link>
         }
@@ -71,7 +71,12 @@ export default async function BookPage({ params }: PageProps<"/seller/book/[sche
           Every seat is taken. Go back and pick another trip.
         </Alert>
       ) : (
-        <BookingForm scheduleId={schedule.id} seatCount={schedule.seat_count} taken={taken} fare={schedule.fare} />
+        <BookingForm
+          scheduleId={schedule.id}
+          seatCount={schedule.seat_count}
+          taken={taken}
+          fare={schedule.fare}
+        />
       )}
     </>
   );
