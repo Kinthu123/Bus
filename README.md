@@ -4,6 +4,8 @@ A web app for a bus company with three roles. **Admins** manage users, buses, ro
 
 Built with Next.js 16 (React, TypeScript), Tailwind CSS, MySQL (`mysql2`, plain SQL), JWT authentication (`jose` + `bcryptjs`), and role based access control.
 
+> **Setting up?** Follow [SETUP.md](SETUP.md): install, run locally with XAMPP, cloud database, and Vercel deploy, step by step.
+
 ## Test accounts
 
 | Role                                               | Email                  | Password       |
@@ -69,4 +71,4 @@ docs/                      scope, specs, deployment guide, submission pack
 
 ## Deploying
 
-Setting up on a new machine: [docs/setup-other-machine.md](docs/setup-other-machine.md). Cloud details: [docs/deployment.md](docs/deployment.md) (TiDB Cloud + Vercel). Submission material: [docs/submission.md](docs/submission.md).
+**New machine? Start with [SETUP.md](SETUP.md).** Cloud details: [docs/deployment.md](docs/deployment.md) (TiDB Cloud + Vercel). Submission material: [docs/submission.md](docs/submission.md).
